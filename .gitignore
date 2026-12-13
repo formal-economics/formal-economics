@@ -1,0 +1,23 @@
+# Lean / Lake build artifacts
+/.lake
+
+# Source PDFs (the textbook, the papers, the problem sheets) stay local; never commit one.
+*.pdf
+
+# Agent scratch space and the parallel-run session lock (runtime state)
+/scratchpad/
+ledger/.session-lock
+
+# Python by-products
+__pycache__/
+*.pyc
+
+# Claude Code local runtime state
+.claude/settings.local.json
+**/.claude/scheduled_tasks.lock
+**/.claude/scheduled_tasks.json
+**/.claude/worktrees/
+**/.claude/checkpoints/
+
+# macOS noise
+.DS_Store

@@ -1,0 +1,6 @@
+MIT14121-PS1.pdf	https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/eda2330494a06174940dc48321c6e41a_MIT14_121F15_ps1f05.pdf
+MIT14121-PS2.pdf	https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/99d64c5bd064b9aa47119236dc011259_MIT14_121F15_ps2f05.pdf
+MIT14121-PS3.pdf	https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/2ed4ad7b5aa5c242aa864ba10c344154_MIT14_121F15_ps3f05.pdf
+MIT14121-PS4.pdf	https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/4e50dd0ec89b0f173d58e8902d9a23d1_MIT14_121F15_ps4f05.pdf
+MIT14121-PS5.pdf	https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/659722ec97a580488b8bc521ef75ffc0_MIT14_121F15_ps5f05.pdf
+MIT14121-PS6.pdf	https://ocw.mit.edu/courses/14-121-microeconomic-theory-i-fall-2015/b831f7094c6b0f291301440a5992e886_MIT14_121F15_ps6f05.pdf

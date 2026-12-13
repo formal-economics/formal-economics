@@ -1,0 +1,39 @@
+name = "FormalEconomics"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Rubinstein", "Exams", "Papers"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+# This is not a Mathlib-upstream project, so don't require the Mathlib
+# copyright/Apache-license file header on every file (linter.style.header).
+# The rest of the standard style linters stay on.
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "Rubinstein"
+srcDir = "book/lean"
+
+# Formalizations of externally authored problem sets.
+# Sources live beside the proofs: `exams/pdf/` holds the problem sheets, `exams/lean/`
+# the Lean. Separate from `Rubinstein`: these are not book items and are not
+# registered in `ledger/book-reference/`.
+[[lean_lib]]
+name = "Exams"
+srcDir = "exams/lean"
+
+# Formalizations of published research papers (`papers/README.md`). The PDFs live in
+# `papers/pdf/` (local only, never committed), the Lean in `papers/lean/`. Separate from
+# `Rubinstein`: these are not book items, and they are registered in
+# `ledger/paper-reference/`, not `ledger/book-reference/`.
+[[lean_lib]]
+name = "Papers"
+srcDir = "papers/lean"
