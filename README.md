@@ -6,12 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://formal-economics.github.io"><b>Website</b></a> ·
-  <a href="#how-formalecon-works">How it works</a> ·
-  <a href="#what-is-formalized">What is formalized</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#use-the-library-in-your-own-project">Use the library</a> ·
-  <a href="#run-formalecon-on-an-item-of-your-own">Run the agents</a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick%20start-2F5BFF?style=for-the-badge" alt="Quick start" height="34"></a>&nbsp;
+  <a href="#use-the-library-in-your-own-project"><img src="https://img.shields.io/badge/Use%20the%20library-0B0E14?style=for-the-badge" alt="Use the library" height="34"></a>&nbsp;
+  <a href="#run-formalecon-on-an-item-of-your-own"><img src="https://img.shields.io/badge/Run%20the%20agents-0B0E14?style=for-the-badge" alt="Run the agents" height="34"></a>&nbsp;
+  <a href="https://formal-economics.github.io"><img src="https://img.shields.io/badge/Website-FF5A36?style=for-the-badge" alt="Website" height="34"></a>
 </p>
 
 <p align="center">
@@ -30,12 +28,6 @@ assumption record that matches each of its hypotheses to the words of its source
 The library was produced by **FormalEcon**, a multi-agent system described in the
 accompanying paper. Lean checks every statement and every proof.
 
-<p align="center">
-  <img src="docs/img/overview.svg" alt="The two pipelines of FormalEcon, the checking stage, Lean, and the library" width="880">
-</p>
-
-## What is in the repository
-
 <table>
 <tr>
 <td width="33%" valign="top"><b>The library</b><br>Three Lean libraries: <code>Rubinstein</code> (the textbook), <code>Papers</code> and <code>Exams</code>.</td>
@@ -43,6 +35,24 @@ accompanying paper. Lean checks every statement and every proof.
 <td width="33%" valign="top"><b>FormalEcon</b><br>The rules, the manuals and the instructions of each agent, so that you can run the system on an item of your own.</td>
 </tr>
 </table>
+
+## Quick start
+
+Install [elan](https://github.com/leanprover/elan), the Lean version manager. It installs
+the Lean version named in `lean-toolchain` the first time you run `lake` in the
+repository.
+
+```sh
+git clone https://github.com/formal-economics/formal-economics.git
+cd formal-economics
+lake exe cache get    # download Mathlib's compiled files
+lake build            # build Rubinstein, Papers and Exams
+```
+
+`lake build Rubinstein` builds one library, and `lake build Rubinstein.Lecture02.Utility`
+one module. Each declaration that uses `sorry` causes a warning (see
+[About `sorry`](#about-sorry)); the build also prints linter warnings (unused variables,
+long lines).
 
 <details>
 <summary>Map of the repository</summary>
@@ -71,33 +81,89 @@ accompanying paper. Lean checks every statement and every proof.
 
 </details>
 
+## Use the library in your own project
+
+Use this repository's `lean-toolchain` in your Lake project and add to its `lakefile.toml`:
+
+```toml
+[[require]]
+name = "FormalEconomics"
+git = "https://github.com/formal-economics/formal-economics"
+rev = "main"
+```
+
+Then run `lake update FormalEconomics` and `lake exe cache get`. For example:
+
+```lean
+import Rubinstein.Lecture02.Utility
+
+open Rubinstein.Lecture01 Rubinstein.Lecture02
+
+-- Lecture 2, p. 14: on a finite set, every preference relation has a utility
+-- representation whose values are natural numbers.
+example {X : Type} [Finite X] (w : WeakPreference X) :
+    ∃ N : X → ℕ, Represents w (fun x => (N x : ℝ)) :=
+  WeakPreference.exists_natValued_representation w
+```
+
+`WeakPreference X` is the textbook's preference relation on `X` (Lecture 1);
+`Represents w U` says that `U : X → ℝ` represents it (Lecture 2).
+
 ## How FormalEcon works
 
+FormalEcon takes what a source asserts or asks and returns Lean statements, proofs and
+records. It has two pipelines, one for results and one for problems, and both end in the
+same checking stage.
+
 <p align="center">
-  <img src="docs/img/verify.svg" alt="The verification pipeline: nine agents in three stages, stating, proving and checking" width="880">
+  <img src="docs/img/overview.svg" alt="The two pipelines of FormalEcon, the checking stage, Lean, and the library" width="840">
 </p>
 
-A definition or a result passes through three stages: stating, proving and checking. Each
+**Results.** A definition or a result passes through three stages: stating, proving and checking. Each
 agent has one job. Only the statement writer and the prover write Lean; the other agents
 report. The coordinator decides which agent works next and passes on earlier output word
 for word.
 
 <p align="center">
-  <img src="docs/img/problem.svg" alt="The problem pipeline: a problem is cut into parts, each part takes the route for its kind, and the whole problem is checked once at the end" width="880">
+  <img src="docs/img/verify.svg" alt="The verification pipeline: nine agents in three stages, stating, proving and checking" width="840">
 </p>
 
-A problem is first cut into parts, and each part takes a route by what it asks: prove,
+**Problems.** A problem is first cut into parts, and each part takes a route by what it asks: prove,
 construct or disprove, decide, or characterize. The whole problem is checked once at the
 end.
 
-## A result, as printed and in Lean
-
 <p align="center">
-  <img src="docs/img/arrow.svg" alt="Arrow's theorem as the textbook prints it and as the library states it" width="880">
+  <img src="docs/img/problem.svg" alt="The problem pipeline: a problem is cut into parts, each part takes the route for its kind, and the whole problem is checked once at the end" width="840">
 </p>
+
+## Run FormalEcon on an item of your own
+
+The agents run in Claude Code.
+
+1. Install Claude Code, poppler, ripgrep and `python3`, and build the repository as in
+   [Quick start](#quick-start).
+2. Save the source's PDF where `book/README.md`, `papers/README.md` or `exams/README.md`
+   says.
+3. Start `claude` at the root of the repository and name the item and its page, for example:
+
+   > Please formalize Definition 2 of Richter and Rubinstein (2019), the Λ-maxmin
+   > representation on printed p. 1174, with the repository's agents. The PDF is at
+   > papers/pdf/richter-rubinstein-2019-convex-preferences.pdf.
+
+4. Answer at the three checkpoints. At the first, the coordinator shows the Lean statement
+   and the choices its record discloses: compare them with the page.
+5. Find the Lean file, the record and the item's row in `ledger/STATUS.md`.
+
+[The agent system](docs/agents.md) lists the agents, the manuals and every step of a run.
+
+## A result, as printed and in Lean
 
 Arrow's theorem, from Lecture 9. The hypothesis `hX` renders the printed |X| ≥ 3 without
 assuming that X is finite.
+
+<p align="center">
+  <img src="docs/img/arrow.svg" alt="Arrow's theorem as the textbook prints it and as the library states it" width="840">
+</p>
 
 To read any item, start from its row in `ledger/STATUS.md`, then read its Lean statement,
 its docstring and its assumption record together. The record has one row for each
@@ -136,13 +202,13 @@ are lemmas used in proofs.
   condition is needed, and proves the claim with it.
 - *Discussion only*: the part states nothing to prove.
 
-<p align="center">
-  <img src="docs/img/library.svg" alt="The library as a graph: definitions, theorems and problems by lecture, with a line for each use" width="880">
-</p>
-
 The library as a graph, from the paper: a line means that one item uses another. The
 figure shows the whole library; this release does not contain the problem-set modules or
 the examination.
+
+<p align="center">
+  <img src="docs/img/library.svg" alt="The library as a graph: definitions, theorems and problems by lecture, with a line for each use" width="840">
+</p>
 
 <details>
 <summary>How the items are counted</summary>
@@ -187,72 +253,6 @@ that it depends on a `sorry`.
 | `Papers.Holmstrom1979.SignalModel.aux_gen_ce_integrable_residual_unconfined` | `papers/lean/Papers/Holmstrom1979/CertaintyEquivalentRule.lean` | open |
 | `Papers.Holmstrom1979.SignalModel.exists_dichotomousContract_of_valuable_of_riskAverse_of_concave` | `papers/lean/Papers/Holmstrom1979/DichotomousContract.lean` | open |
 | `Papers.Holmstrom1979.GeneralSignalModel.valuable_of_informative` | `papers/lean/Papers/Holmstrom1979/NonseparableValueOfInformation.lean` | open |
-
-## Quick start
-
-Install [elan](https://github.com/leanprover/elan), the Lean version manager. It installs
-the Lean version named in `lean-toolchain` the first time you run `lake` in the
-repository.
-
-```sh
-git clone https://github.com/formal-economics/formal-economics.git
-cd formal-economics
-lake exe cache get    # download Mathlib's compiled files
-lake build            # build Rubinstein, Papers and Exams
-```
-
-`lake build Rubinstein` builds one library, and `lake build Rubinstein.Lecture02.Utility`
-one module. Each declaration that uses `sorry` causes a warning (see
-[About `sorry`](#about-sorry)); the build also prints linter warnings (unused variables,
-long lines).
-
-## Use the library in your own project
-
-Use this repository's `lean-toolchain` in your Lake project and add to its `lakefile.toml`:
-
-```toml
-[[require]]
-name = "FormalEconomics"
-git = "https://github.com/formal-economics/formal-economics"
-rev = "main"
-```
-
-Then run `lake update FormalEconomics` and `lake exe cache get`. For example:
-
-```lean
-import Rubinstein.Lecture02.Utility
-
-open Rubinstein.Lecture01 Rubinstein.Lecture02
-
--- Lecture 2, p. 14: on a finite set, every preference relation has a utility
--- representation whose values are natural numbers.
-example {X : Type} [Finite X] (w : WeakPreference X) :
-    ∃ N : X → ℕ, Represents w (fun x => (N x : ℝ)) :=
-  WeakPreference.exists_natValued_representation w
-```
-
-`WeakPreference X` is the textbook's preference relation on `X` (Lecture 1);
-`Represents w U` says that `U : X → ℝ` represents it (Lecture 2).
-
-## Run FormalEcon on an item of your own
-
-The agents run in Claude Code.
-
-1. Install Claude Code, poppler, ripgrep and `python3`, and build the repository as in
-   [Quick start](#quick-start).
-2. Save the source's PDF where `book/README.md`, `papers/README.md` or `exams/README.md`
-   says.
-3. Start `claude` at the root of the repository and name the item and its page, for example:
-
-   > Please formalize Definition 2 of Richter and Rubinstein (2019), the Λ-maxmin
-   > representation on printed p. 1174, with the repository's agents. The PDF is at
-   > papers/pdf/richter-rubinstein-2019-convex-preferences.pdf.
-
-4. Answer at the three checkpoints. At the first, the coordinator shows the Lean statement
-   and the choices its record discloses: compare them with the page.
-5. Find the Lean file, the record and the item's row in `ledger/STATUS.md`.
-
-[The agent system](docs/agents.md) lists the agents, the manuals and every step of a run.
 
 ## What is not included
 
