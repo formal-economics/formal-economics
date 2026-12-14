@@ -62,27 +62,12 @@ theorem deadweightLoss_deriv_zero_and_pos {n : ℕ}
       exact neg_pos.mpr (mul_neg_of_pos_of_neg htpos hkneg)
 
 /-- (Internal helper, not a book item.) -/
-theorem aux_dwlsign_coord_le_euclid {L : ℕ} (y x : Fin L → ℝ) (k : Fin L) :
-    |y k - x k| ≤ Real.sqrt (∑ j, (y j - x j) ^ 2) :=
-  Real.abs_le_sqrt (Finset.single_le_sum (f := fun j => (y j - x j) ^ 2)
-    (fun j _ => sq_nonneg (y j - x j)) (Finset.mem_univ k))
-
-/-- (Internal helper, not a book item.) -/
-theorem aux_dwlsign_cost_move_le {L : ℕ} (p y x : Fin L → ℝ) (hp : ∀ k, 0 ≤ p k) (ε : ℝ)
-    (hd : Real.sqrt (∑ j, (y j - x j) ^ 2) ≤ ε) :
-    ∑ k, p k * y k ≤ ∑ k, p k * x k + ε * ∑ k, p k := by
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_le_sum fun k _ => ?_
-  have h1 : y k - x k ≤ ε :=
-    (le_abs_self _).trans ((aux_dwlsign_coord_le_euclid y x k).trans hd)
-  nlinarith [hp k]
-
-/-- (Internal helper, not a book item.) -/
 theorem aux_dwlsign_wealth_le_expenditure {n : ℕ}
     (u : ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1)) → ℝ) (p : Fin (n + 1) → ℝ)
     (hp : ∀ k, 0 ≤ p k) (w : ℝ)
     (hlns : Exams.MIT14121.PS3.IsLocallyNonsatiated u)
-    (x : ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1))) (hx : IsWalrasianDemand u p w x)
+    (x : ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1)))
+    (hx : x ∈ Exams.MIT14121.PS3.walrasianDemand u p w)
     (e : ℝ)
     (he : IsLeast
       ((fun y : ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1)) => ∑ k, p k * y.val k) ''
@@ -96,14 +81,14 @@ theorem aux_dwlsign_wealth_le_expenditure {n : ℕ}
   have hS0 : 0 ≤ ∑ k, p k := Finset.sum_nonneg fun k _ => hp k
   have hε : 0 < (w - e) / (∑ k, p k + 1) := div_pos (sub_pos.mpr hlt) (by linarith)
   obtain ⟨y, hyd, hyu⟩ := hlns x₀ _ hε
-  have hcost := aux_dwlsign_cost_move_le p y.val x₀.val hp _ hyd
+  have hcost := Exams.MIT14121.PS3.aux_fisher_sum_mul_le_add p x₀.val y.val _ hp hyd
   have hlt2 : (w - e) / (∑ k, p k + 1) * ∑ k, p k < w - e := by
     rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
     nlinarith [sub_pos.mpr hlt]
   have hyB : y ∈ Rubinstein.Lecture05.budgetSet p w := by
     change ∑ k, p k * y.val k ≤ w
     linarith
-  have h1 : u y ≤ u x := (isMaxOn_iff.mp hx.2) y hyB
+  have h1 : u y ≤ u x := hx.2 y hyB
   linarith
 
 /-- **The derivative of the deadweight loss of the tax at a zero tax** — the deadweight-loss half of
@@ -124,7 +109,7 @@ theorem taxDeadweightLoss_deriv_zero {n : ℕ}
     (t : ℝ) (ht : 0 < p0 0 + t)
     (X : ℝ → ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1)))
     (hX : ∃ δ > 0, ∀ s, |s - t| < δ →
-      IsWalrasianDemand u (Function.update p0 0 (p0 0 + s)) w (X s))
+      X s ∈ Exams.MIT14121.PS3.walrasianDemand u (Function.update p0 0 (p0 0 + s)) w)
     (hXz : ∃ δ > 0, ∀ s, |s - t| < δ → u ⟨0, fun _ => le_refl 0⟩ < u (X s))
     (E : ℝ → ℝ)
     (hE : ∃ δ > 0, ∀ s, |s - t| < δ →
@@ -136,7 +121,7 @@ theorem taxDeadweightLoss_deriv_zero {n : ℕ}
   subst ht0
   obtain ⟨δX, hδX, hXd⟩ := hX
   obtain ⟨δE, hδE, hEd⟩ := hE
-  have hX0 : IsWalrasianDemand u p0 w (X 0) := by
+  have hX0 : X 0 ∈ Exams.MIT14121.PS3.walrasianDemand u p0 w := by
     have h := hXd 0 (by simpa using hδX)
     rwa [add_zero, Function.update_eq_self] at h
   have hwE : w ≤ E 0 :=
@@ -176,7 +161,7 @@ theorem deadweightLoss_measures_deriv_book {n : ℕ}
       IsHicksianDemand u (Function.update p0 0 r) u0 (h0 r))
     (X : ℝ → ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1)))
     (hX : ∃ δ > 0, ∀ s, |s - t| < δ →
-      IsWalrasianDemand u (Function.update p0 0 (p0 0 + s)) w (X s))
+      X s ∈ Exams.MIT14121.PS3.walrasianDemand u (Function.update p0 0 (p0 0 + s)) w)
     (hXz : ∃ δ > 0, ∀ s, |s - t| < δ → u ⟨0, fun _ => le_refl 0⟩ < u (X s))
     (E : ℝ → ℝ)
     (hE : ∃ δ > 0, ∀ s, |s - t| < δ →

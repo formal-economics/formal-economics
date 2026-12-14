@@ -8,6 +8,7 @@ printed pp. 286–287: a negative translation of a just acceptable risky prospec
 import Papers.KahnemanTversky1979.Subcertainty
 import Papers.KahnemanTversky1979.RiskAversion
 import Papers.KahnemanTversky1979.ValueFunction
+import Papers.KahnemanTversky1979.Overweighting
 import Mathlib.Analysis.Convex.Function
 
 namespace Papers.KahnemanTversky1979
@@ -93,15 +94,6 @@ theorem aux_shiftRef_mono {f : ℝ → ℝ} (hconc : ConcaveOn ℝ (Set.Ioi 0) f
     linarith
   nlinarith
 
-/-- (Internal helper, not a book item.) **If `v` is convex on `Set.Iio 0`, then
-`fun t => -v (-t)` is concave on `Set.Ioi 0`.** -/
-theorem aux_shiftRef_reflect {v : ℝ → ℝ} (hconv : ConvexOn ℝ (Set.Iio 0) v) :
-    ConcaveOn ℝ (Set.Ioi 0) (fun t => -v (-t)) := by
-  have h := hconv.comp_affineMap (-AffineMap.id ℝ ℝ)
-  have hs : ((-AffineMap.id ℝ ℝ : ℝ →ᵃ[ℝ] ℝ)) ⁻¹' Set.Iio 0 = Set.Ioi 0 := by ext t; simp
-  rw [hs] at h
-  exact neg_concaveOn_iff.mpr h
-
 /-- (Internal helper, not a book item.) **If `Prospect.simple x p (-y) (unitInterval.symm p) _` is
 risky, then `0 < p` and `p < 1`.** -/
 theorem aux_shiftRef_prob_of_isRisky {x y : ℝ} (p : unitInterval)
@@ -179,7 +171,7 @@ theorem shifted_preferred_over_sure_of_justAcceptable
   rw [aux_evaluation_value_simple_of_nonneg_of_nonpos h1 (by linarith) (by linarith) p
     (unitInterval.symm p), (hsure (-z)).2]
   set w : ℝ → ℝ := fun t => -v (-t) with hw
-  have hwconc : ConcaveOn ℝ (Set.Ioi 0) w := aux_shiftRef_reflect hconvW
+  have hwconc : ConcaveOn ℝ (Set.Ioi 0) w := aux_overweighting_reflect hconvW
   have hwpos : ∀ u : ℝ, 0 < u → 0 ≤ w u := fun u hu => by
     have := hloss u hu; have := hgain u hu; simp only [hw]; linarith
   have hsubadd : v x ≤ v (x - z) + v z := by

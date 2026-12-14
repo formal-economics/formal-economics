@@ -8,7 +8,7 @@ the rules place there (`OUR-ANSWER`, `READING`, `RECORD-SHAPE`); a companion's a
 condition is stated in its record and docstring. The working ledger's other notes, run
 banners and dated rulings are not part of this release.
 
-Owed re-filing under `CLAUDE.md` §2.8 (printed context; the ruling is not retroactive): H79-R3, the standing-assumption rows of H79-R3-conc and H79-R4-P-conc, and the p. 289 rows of KT79-23(A1) and KT79-24(56).
+Owed re-filing under `CLAUDE.md` §2.8 (printed context; the ruling is not retroactive): H79-R3, the standing-assumption rows of H79-R3-conc and H79-R4-P-conc, and the p. 289 rows of KT79-24(56).
 
 ## Status legend
 
@@ -180,10 +180,10 @@ Owed re-filing under `CLAUDE.md` §2.8 (printed context; the ruling is not retro
 | L08-C2 | Claim (self-set target) | pr.116 (statement + proof) | `Lecture08/RiskAversion.lean :: WeakPreference.riskAverse_iff_concaveOn` (+ `Lottery.degenerate`, `Lottery.expectation`, `WeakPreference.RiskAverse`) | DONE |  |
 | L08-C2-book | Claim (book-literal record) | pr.116 | `Lecture08/RiskAversion.lean :: WeakPreference.riskAverse_iff_concaveOn_book` | BOOK-ISSUE |  |
 | L08-C2-refute | Counterexample (self-set target) | pr.116 | `Lecture08/RiskAversionRefutation.lean :: riskAverse_iff_concaveOn_book_is_false`, `riskAverse_iff_unguarded_concave_ineq_is_false` | DONE |  |
-| L08-C3 | Claim | pr.118 (statement + proof) | `Lecture08/MoreRiskAverse.lean :: WeakPreference.moreRiskAverse_tfae` (+ `IsCertaintyEquivalent`, `MoreRiskAverse`, `MoreRiskAverseCE`, `IsConcaveTransformOn`) | DONE (records open: 2) |  |
-| L08-C3-refute | Counterexample (self-set target) | pr.118 | `Lecture08/MoreRiskAverseRefutation.lean :: moreRiskAverse_tfae_book_is_false`, `moreRiskAverse_iff_moreRiskAverseCE_is_false`, `moreRiskAverse_tfae_is_false_for_any_third_entry` | DONE (records open: 1) |  |
+| L08-C3 | Claim | pr.118 (statement + proof) | `Lecture08/MoreRiskAverse.lean :: WeakPreference.moreRiskAverse_tfae` (+ `IsCertaintyEquivalent`, `MoreRiskAverse`, `MoreRiskAverseCE`, `IsConcaveTransformOn`) | DONE |  |
+| L08-C3-refute | Counterexample (self-set target) | pr.118 | `Lecture08/MoreRiskAverseRefutation.lean :: moreRiskAverse_tfae_without_ce_existence_is_false`, `moreRiskAverse_iff_moreRiskAverseCE_is_false`, `moreRiskAverse_tfae_without_ce_existence_is_false_for_any_third_entry` | DONE |  |
 | L08-C4 | Claim | stated pr.122, proof pr.122–123 | `Lecture08/InvarianceToWealth.lean :: WeakPreference.utility_exponential_or_linear` (+ `Lottery.shift`, `WeakPreference.InvariantToWealth`, `WeakPreference.MonotonicInMoney`) | DONE |  |
-| L08-C4-refute | Counterexample (self-set target) | pr.122 | `Lecture08/InvarianceToWealthRefutation.lean :: utility_exponential_or_linear_book_is_false` (+ five sibling theorems, ledger `L08-C4-refute`) | DONE (records open: 1) |  |
+| L08-C4-refute | Counterexample (self-set target) | pr.122 | `Lecture08/InvarianceToWealthRefutation.lean :: utility_exponential_or_linear_on_prize_space_is_false` (+ five sibling theorems, ledger `L08-C4-refute`) | DONE |  |
 
 ## Lecture 09 — Social Choice
 
@@ -250,7 +250,7 @@ Owed re-filing under `CLAUDE.md` §2.8 (printed context; the ruling is not retro
 
 | ID | Kind | Source reference | Lean location | Status | Notes |
 |---|---|---|---|---|---|
-| MIT5-P1 | Problem | PS5 Q1 | [`DeadweightLoss.lean`](../exams/lean/Exams/MIT14121/DeadweightLoss.lean), [`DeadweightLossSign.lean`](../exams/lean/Exams/MIT14121/DeadweightLossSign.lean) | DONE (records open: 5) | `ANSWER-FORM: OURS — the document prints only the question; F is ours, not the source's.` |
+| MIT5-P1 | Problem | PS5 Q1 | [`DeadweightLoss.lean`](../exams/lean/Exams/MIT14121/DeadweightLoss.lean), [`DeadweightLossSign.lean`](../exams/lean/Exams/MIT14121/DeadweightLossSign.lean) | DONE | `ANSWER-FORM: OURS — the document prints only the question; F is ours, not the source's.` |
 | MIT5-P1-T2-book | Problem (book-literal record) | PS5 Q1 | [`DeadweightLossSign.lean`](../exams/lean/Exams/MIT14121/DeadweightLossSign.lean) `:: deadweightLoss_measures_deriv_book` | BOOK-ISSUE |  |
 | MIT5-P2 | Problem | PS5 Q2 | [`Substitutes.lean`](../exams/lean/Exams/MIT14121/Substitutes.lean), [`SubstitutesExistence.lean`](../exams/lean/Exams/MIT14121/SubstitutesExistence.lean), [`DeprivationPayment.lean`](../exams/lean/Exams/MIT14121/DeprivationPayment.lean) | DONE | `READING: OURS — p. 1 prints only the question and no formula; R is ours, not the source's.` |
 | MIT5-P2-T4-book | Problem (book-literal record) | PS5 Q2 | [`SubstitutesExistence.lean`](../exams/lean/Exams/MIT14121/SubstitutesExistence.lean) | BOOK-ISSUE |  |
@@ -363,14 +363,13 @@ Owed re-filing under `CLAUDE.md` §2.8 (printed context; the ruling is not retro
 | KT79-18 | Claim | gamble (x,p) versus its expected value (catalogue #44, #64), p. 285 (§4) | `papers/lean/Papers/KahnemanTversky1979/RiskAttitudes.lean` :: `Papers.KahnemanTversky1979.RiskSeekingChoice` (+ `RiskAverseChoice`, `overweighted_not_sufficient_riskSeekingChoice`, `overweighted_not_sufficient_riskAverseChoice`) | DONE |  |
 | KT79-18(C) | Claim | the gamble-versus-expected-value claims under the theory, p. 285 (§4) | `papers/lean/Papers/KahnemanTversky1979/RiskAttitudes.lean` :: `Papers.KahnemanTversky1979.riskSeekingChoice_of_lt_weight` (+ `ratio_gt_of_concave`, `overweighted_of_riskSeekingChoice`, `overweighted_of_riskAverseChoice`) | DONE |  |
 | KT79-18(C)-book | Claim (book-literal record) | the printed sentences, p. 285 (§4) | — | BOOK-ISSUE | `RECORD-SHAPE: NO DECLARATION — the paper defines no "risk seeking" at this object type; nothing is registered under this ID.` |
-| KT79-19 | Proposition | shift of reference point (catalogue #45), pp. 286–287 (§4); proof: p. 287 | `papers/lean/Papers/KahnemanTversky1979/ShiftOfReference.lean` :: `Papers.KahnemanTversky1979.shifted_preferred_over_sure_of_justAcceptable` | DONE (records open: 1) |  |
+| KT79-19 | Proposition | shift of reference point (catalogue #45), pp. 286–287 (§4); proof: p. 287 | `papers/lean/Papers/KahnemanTversky1979/ShiftOfReference.lean` :: `Papers.KahnemanTversky1979.shifted_preferred_over_sure_of_justAcceptable` | DONE |  |
 | KT79-20 | Definitions and results | the purchase rule and its consequence (catalogue #46–47), p. 288 (§4) | `papers/lean/Papers/KahnemanTversky1979/Purchase.lean` :: `Papers.KahnemanTversky1979.PurchaseHypothesis` (+ `purchase_not_equivalent_acceptance`) | DONE |  |
 | KT79-20(C1) | Claim | indifference to the mixed prospect ⇒ no purchase (catalogue #47), p. 288 (§4) | `papers/lean/Papers/KahnemanTversky1979/Purchase.lean` :: `Papers.KahnemanTversky1979.not_purchases_of_indifferent_mixed` | DONE |  |
 | KT79-21 | Definition | extension to events (catalogue #48), p. 288 (§4) | `papers/lean/Papers/KahnemanTversky1979/EventWeights.lean` :: `Papers.KahnemanTversky1979.EventSubcertainty` | DONE |  |
 | KT79-22 | Definition | Appendix setting and the three key axioms (catalogue #49–52), p. 289 | `papers/lean/Papers/KahnemanTversky1979/Axiomatization.lean` :: `Papers.KahnemanTversky1979.Appendix.Setting` (+ `IsDomainProspect`, `SwapIndifference`, `MultiplicativeZero`, `Independence`, `Cancellation`, `Solvability`) | DONE |  |
 | KT79-23 | Claim | additive and multiplicative representations, cited (catalogue #53–54), p. 289 | `papers/lean/Papers/KahnemanTversky1979/Representations.lean` :: `Papers.KahnemanTversky1979.Appendix.IsAdditiveRepresentation` (+ `AreIntervalScales`, `ArchimedeanAxiom`, `additiveRepresentation_swap`, `equation1_reduces_multiplicative`) | DONE |  |
 | KT79-23(A1) | Claim | the additive representation, p. 289 | `papers/lean/Papers/KahnemanTversky1979/Representations.lean` :: `Papers.KahnemanTversky1979.Appendix.exists_additiveRepresentation` | DONE |  |
-| KT79-23(A1)-book | Claim (book-literal record) | the additive-representation sentence, p. 289 | — | BOOK-ISSUE | `RECORD-SHAPE: NO DECLARATION — the paper defines no "Archimedean" at this object type; nothing is registered under this ID.` |
 | KT79-23(A3) | Claim | f = g, p. 289 | `papers/lean/Papers/KahnemanTversky1979/Representations.lean` :: `Papers.KahnemanTversky1979.Appendix.additiveRepresentation_f_eq_g` | DONE |  |
 | KT79-23(A3)-book | Claim (book-literal record) | the interval-scale and f = g sentences, p. 289 | — | BOOK-ISSUE | `RECORD-SHAPE: NO DECLARATION — the paper defines no "interval scales" at this object type; nothing is registered under this ID.` |
 | KT79-24 | Definitions and results | distributivity axiom; the bilinear representation (catalogue #55–56), p. 290 (announced p. 276) | `papers/lean/Papers/KahnemanTversky1979/Distributivity.lean` :: `Papers.KahnemanTversky1979.Appendix.Distributivity` | DONE |  |

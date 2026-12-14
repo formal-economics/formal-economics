@@ -10,28 +10,31 @@ Printed text and hypothesis correspondence: `ledger/exam-reference/MIT14121-PS5.
 
 import Exams.MIT14121.GeometricMeanCompensatingVariation
 import Exams.MIT14121.GeometricMeanHicksianDemand
+import Exams.MIT14121.CESLimits
 
 namespace Exams.MIT14121.PS5
 
 /-- **The Laspeyres price index** of the change of the prices from `p0` to `p1`, for the consumer
 with utility function `u` at the income `w` before the change: `l` is
 `(∑ k, p1 k * x.val k) / (∑ k, p0 k * x.val k)` at a bundle `x` solving the utility maximization
-problem at the prices `p0` and the income `w` (`IsWalrasianDemand`). Printed text:
-`ledger/exam-reference/MIT14121-PS5.md`, entry `MIT5-P3-T4`, the `— (definiens) —` row for
+problem at the prices `p0` and the income `w` (`Exams.MIT14121.PS3.walrasianDemand`). Printed
+text: `ledger/exam-reference/MIT14121-PS5.md`, entry `MIT5-P3-T4`, the `— (definiens) —` row for
 `IsLaspeyresPriceIndex`. -/
 def IsLaspeyresPriceIndex {L : ℕ} (u : ↥(Rubinstein.Lecture04.nonnegOrthant L) → ℝ)
     (p0 p1 : Fin L → ℝ) (w l : ℝ) : Prop :=
-  ∃ x, IsWalrasianDemand u p0 w x ∧ l = (∑ k, p1 k * x.val k) / (∑ k, p0 k * x.val k)
+  ∃ x, x ∈ Exams.MIT14121.PS3.walrasianDemand u p0 w ∧
+    l = (∑ k, p1 k * x.val k) / (∑ k, p0 k * x.val k)
 
 /-- **The Paasche price index** of the change of the prices from `p0` to `p1`, for the consumer
 with utility function `u` at the income `w` after the change: `q` is
 `(∑ k, p1 k * x.val k) / (∑ k, p0 k * x.val k)` at a bundle `x` solving the utility maximization
-problem at the prices `p1` and the income `w` (`IsWalrasianDemand`). Printed text:
-`ledger/exam-reference/MIT14121-PS5.md`, entry `MIT5-P3-T4`, the `— (definiens) —` row for
+problem at the prices `p1` and the income `w` (`Exams.MIT14121.PS3.walrasianDemand`). Printed
+text: `ledger/exam-reference/MIT14121-PS5.md`, entry `MIT5-P3-T4`, the `— (definiens) —` row for
 `IsPaaschePriceIndex`. -/
 def IsPaaschePriceIndex {L : ℕ} (u : ↥(Rubinstein.Lecture04.nonnegOrthant L) → ℝ)
     (p0 p1 : Fin L → ℝ) (w q : ℝ) : Prop :=
-  ∃ x, IsWalrasianDemand u p1 w x ∧ q = (∑ k, p1 k * x.val k) / (∑ k, p0 k * x.val k)
+  ∃ x, x ∈ Exams.MIT14121.PS3.walrasianDemand u p1 w ∧
+    q = (∑ k, p1 k * x.val k) / (∑ k, p0 k * x.val k)
 
 /-- **The answer form `F`**, at the reals `l` and `q`: `l = 5 / 2` and `q = 8 / 5`.
 
@@ -62,24 +65,16 @@ theorem aux_gmpi_zero_lt (u : ↥(Rubinstein.Lecture04.nonnegOrthant 2) → ℝ)
   exact h.trans_lt (div_lt_div_of_pos_right (half_lt_self hw) hs)
 
 /-- (Internal helper, not a book item.) -/
-theorem aux_gmpi_exists_isWalrasianDemand (u : ↥(Rubinstein.Lecture04.nonnegOrthant 2) → ℝ)
-    (hv : ∀ p : Fin 2 → ℝ, (∀ k, 0 < p k) → ∀ I : ℝ, 0 < I →
-      IsGreatest (u '' Rubinstein.Lecture05.budgetSet p I) (I / Real.sqrt (p 0 * p 1)))
-    (p : Fin 2 → ℝ) (hp : ∀ k, 0 < p k) (w : ℝ) (hw : 0 < w) :
-    ∃ x, IsWalrasianDemand u p w x := by
-  obtain ⟨⟨y, hyB, hyV⟩, hub⟩ := hv p hp w hw
-  exact ⟨y, hyB, isMaxOn_iff.mpr fun z hz => (hub (Set.mem_image_of_mem u hz)).trans hyV.ge⟩
-
-/-- (Internal helper, not a book item.) -/
-theorem aux_gmpi_of_isWalrasianDemand (u : ↥(Rubinstein.Lecture04.nonnegOrthant 2) → ℝ)
+theorem aux_gmpi_of_mem_walrasianDemand (u : ↥(Rubinstein.Lecture04.nonnegOrthant 2) → ℝ)
     (hv : ∀ p : Fin 2 → ℝ, (∀ k, 0 < p k) → ∀ I : ℝ, 0 < I →
       IsGreatest (u '' Rubinstein.Lecture05.budgetSet p I) (I / Real.sqrt (p 0 * p 1)))
     (p : Fin 2 → ℝ) (hp : ∀ k, 0 < p k) (w : ℝ) (hw : 0 < w)
-    (x : ↥(Rubinstein.Lecture04.nonnegOrthant 2)) (hx : IsWalrasianDemand u p w x) :
+    (x : ↥(Rubinstein.Lecture04.nonnegOrthant 2))
+    (hx : x ∈ Exams.MIT14121.PS3.walrasianDemand u p w) :
     IsGeometricMeanHicksianDemand p (w / Real.sqrt (p 0 * p 1)) x.val := by
   have hs : 0 < Real.sqrt (p 0 * p 1) := Real.sqrt_pos.mpr (mul_pos (hp 0) (hp 1))
   obtain ⟨⟨y, hyB, hyV⟩, -⟩ := hv p hp w hw
-  have hle : w / Real.sqrt (p 0 * p 1) ≤ u x := hyV.ge.trans (isMaxOn_iff.mp hx.2 y hyB)
+  have hle : w / Real.sqrt (p 0 * p 1) ≤ u x := hyV.ge.trans (hx.2 y hyB)
   have hcost : ∑ k, p k * x.val k ≤ w / Real.sqrt (p 0 * p 1) * Real.sqrt (p 0 * p 1) := by
     rw [div_mul_cancel₀ w hs.ne']
     exact hx.1
@@ -98,9 +93,9 @@ theorem aux_gmpi_old_bundle (u : ↥(Rubinstein.Lecture04.nonnegOrthant 2) → �
     (hv : ∀ p : Fin 2 → ℝ, (∀ k, 0 < p k) → ∀ I : ℝ, 0 < I →
       IsGreatest (u '' Rubinstein.Lecture05.budgetSet p I) (I / Real.sqrt (p 0 * p 1)))
     (x : ↥(Rubinstein.Lecture04.nonnegOrthant 2))
-    (hx : IsWalrasianDemand u ![100, 100] 400 x) :
+    (hx : x ∈ Exams.MIT14121.PS3.walrasianDemand u ![100, 100] 400) :
     x.val 0 = 2 ∧ x.val 1 = 2 := by
-  have h := aux_gmpi_of_isWalrasianDemand u hv ![100, 100] aux_gmcv_pos_old 400
+  have h := aux_gmpi_of_mem_walrasianDemand u hv ![100, 100] aux_gmcv_pos_old 400
     (by norm_num) x hx
   rw [aux_gmcv_sqrt_old] at h
   obtain ⟨-, h0, h1⟩ := h
@@ -112,9 +107,9 @@ theorem aux_gmpi_new_bundle (u : ↥(Rubinstein.Lecture04.nonnegOrthant 2) → �
     (hv : ∀ p : Fin 2 → ℝ, (∀ k, 0 < p k) → ∀ I : ℝ, 0 < I →
       IsGreatest (u '' Rubinstein.Lecture05.budgetSet p I) (I / Real.sqrt (p 0 * p 1)))
     (x : ↥(Rubinstein.Lecture04.nonnegOrthant 2))
-    (hx : IsWalrasianDemand u ![400, 100] 400 x) :
+    (hx : x ∈ Exams.MIT14121.PS3.walrasianDemand u ![400, 100] 400) :
     x.val 0 = 1 / 2 ∧ x.val 1 = 2 := by
-  have h := aux_gmpi_of_isWalrasianDemand u hv ![400, 100] aux_gmcv_pos_new 400
+  have h := aux_gmpi_of_mem_walrasianDemand u hv ![400, 100] aux_gmcv_pos_new 400
     (by norm_num) x hx
   rw [aux_gmcv_sqrt_new] at h
   obtain ⟨-, h0, h1⟩ := h
@@ -164,10 +159,10 @@ theorem priceIndexes_iff_isFiveHalvesAndEightFifths
     exact ⟨hl.trans (aux_gmpi_laspeyres_value x.val hx0 hx1),
       hq.trans (aux_gmpi_paasche_value y.val hy0 hy1)⟩
   · rintro ⟨hl, hq⟩
-    obtain ⟨x, hx⟩ :=
-      aux_gmpi_exists_isWalrasianDemand u hv ![100, 100] aux_gmcv_pos_old 400 (by norm_num)
-    obtain ⟨y, hy⟩ :=
-      aux_gmpi_exists_isWalrasianDemand u hv ![400, 100] aux_gmcv_pos_new 400 (by norm_num)
+    obtain ⟨x, hx, -⟩ := Exams.MIT14121.PS3.aux_cesLimit_exists_mem_of_isUMPValue
+      (hv ![100, 100] aux_gmcv_pos_old 400 (by norm_num))
+    obtain ⟨y, hy, -⟩ := Exams.MIT14121.PS3.aux_cesLimit_exists_mem_of_isUMPValue
+      (hv ![400, 100] aux_gmcv_pos_new 400 (by norm_num))
     obtain ⟨hx0, hx1⟩ := aux_gmpi_old_bundle u hv x hx
     obtain ⟨hy0, hy1⟩ := aux_gmpi_new_bundle u hv y hy
     exact ⟨⟨x, hx, hl.trans (aux_gmpi_laspeyres_value x.val hx0 hx1).symm⟩,

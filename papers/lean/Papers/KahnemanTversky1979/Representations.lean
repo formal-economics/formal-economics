@@ -141,17 +141,12 @@ theorem aux_representations_const_of_forall {pref : Prospect ℝ → Prospect �
 
 /-- **Independence, Cancellation and Solvability, of a connected and symmetric preference order
 that is Archimedean, are sufficient for the additive representation** (catalogue item
-`KT79-23(A1)`) — our corrected self-set target, paired with the book-literal record
-`KT79-23(A1)-book`.
+`KT79-23(A1)`).
 
-The printed text this renders is named at one host: the entry `KT79-23(A1)` of
-`ledger/paper-reference/KahnemanTversky1979.md`, its `— (conclusion) —` row, which points at the
-row of `KT79-23(A1)-book` that transcribes it (CLAUDE.md §2.10, the durable-prose contract,
-rule 1).
-
-**The added conditions, stated openly:** `hconn : Std.Total pref` and `hsymm : Std.Symm pref`,
-which the printed sentence does not carry. Their rows are the `hconn` and `hsymm` rows of the
-entry `KT79-23(A1)`, each `BOOK-ISSUE`, with the counterexample that makes it load-bearing.
+The printed text this renders is transcribed at one host: the entry `KT79-23(A1)` of
+`ledger/paper-reference/KahnemanTversky1979.md`, its `— (conclusion) —` row (CLAUDE.md §2.10, the
+durable-prose contract, rule 1). The rows of `hconn` and `hsymm` are the rows of those binders in
+that entry.
 
 **The readings this statement takes:** the additive representation is `IsAdditiveRepresentation`
 with `AreIntervalScales`, and *Archimedean* is `ArchimedeanAxiom`, whose elections are disclosed
@@ -169,19 +164,6 @@ theorem exists_additiveRepresentation (pref : Prospect ℝ → Prospect ℝ → 
   obtain ⟨hf, hg⟩ := aux_representations_const_of_forall hall hrep' hD
   simp only [mul_zero, zero_add]
   exact ⟨hf, hg⟩
-
-set_option linter.style.longLine false in
-/-!
-### The printed sentence on the additive representation — the book-literal record `KT79-23(A1)-book`
-
-RECORD-SHAPE: NO DECLARATION — the paper defines no "Archimedean" at this object type; nothing is registered under this ID.
-
-The printed sentence is transcribed, with its page, in the ledger entry `KT79-23(A1)-book`
-(`ledger/paper-reference/KahnemanTversky1979.md`), which also carries the vocabulary test that
-puts this record in the declaration-free shape of `ledger/book-reference/_format.md`'s
-*undetermined-content* exception — trigger B. The theorem above is the corrected self-set target
-paired with that record.
--/
 
 /-- **Since `(x, p; y, q) ≃ (y, q; x, p)`, `f(x, p) + g(y, q) = f(y, q) + g(x, p)`** (catalogue
 item `KT79-23`).

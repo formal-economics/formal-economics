@@ -12,7 +12,7 @@ This file formalizes:
 * the **certainty equivalent** `CE(p)` of a lottery — a prize with `[CE(p)] ∼ p`
   (printed p. 116) — as the specification predicate
   `WeakPreference.IsCertaintyEquivalent`;
-* the three definitions of **"`≽₁` is more risk averse than `≽₂`"** (printed
+* the three definitions of **"`≿₁` is more risk averse than `≿₂`"** (printed
   p. 117):
   - **(1)** for any lottery `p` and degenerate lottery `c`, `p ≽₁ c` implies
     `p ≽₂ c` — `WeakPreference.MoreRiskAverse`;
@@ -40,11 +40,6 @@ notion that the certainty equivalent is defined with);
 "continuous" for a function read on the prize set `Z`);
 `Mathlib.Topology.MetricSpace.Pseudo.Defs` supplies `ℝ`'s own topology
 (structure on the concrete type `ℝ`, not an instance on any free carrier);
-`Mathlib.Analysis.Convex.Topology` brings into the file's closure the
-convex-analysis / preconnectedness bricks relating `Convex ℝ Z` to the
-convexity of a continuous image `uᵢ '' Z` (`Convex.isPreconnected`,
-`IsPreconnected.image`, `Real.convex_iff_isPreconnected`) — used by the in-file
-helper `aux_image_convex`, not statement vocabulary;
 `Mathlib.Data.List.TFAE` supplies `List.TFAE`, the standard rendering of
 "the following are equivalent".
 -/
@@ -53,7 +48,6 @@ import Rubinstein.Lecture08.RiskAversion
 import Rubinstein.Lecture01.Indifference
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Analysis.Convex.Topology
 import Mathlib.Data.List.TFAE
 
 namespace Rubinstein.Lecture08
@@ -65,7 +59,7 @@ variable {Z : Set ℝ}
 /-!
 ## The certainty equivalent (Lecture 8, printed p. 116)
 
-> *"Given a preference relation `≽` over the space `L(Z)`, the certainty
+> *"Given a preference relation `≿` over the space `L(Z)`, the certainty
 > equivalence of a lottery `p`, denoted by `CE(p)`, is a prize satisfying
 > `[CE(p)] ∼ p`."* (printed p. 116)
 
@@ -111,13 +105,13 @@ def _root_.Rubinstein.Lecture01.WeakPreference.IsCertaintyEquivalent
 ## The three definitions of "more risk averse" (Lecture 8, printed p. 117)
 
 The section *The "More Risk Averse" Relation* gives three definitions of
-"the preference relation `≽₁` is more risk averse than `≽₂`":
+"the preference relation `≿₁` is more risk averse than `≿₂`":
 
-> *"(1) The preference relation `≽₁` is more risk averse than `≽₂` if, for any
-> lottery `p` and degenerate lottery `c`, `p ≽₁ c` implies that `p ≽₂ c`."*
+> *"(1) The preference relation `≿₁` is more risk averse than `≿₂` if, for any
+> lottery `p` and degenerate lottery `c`, `p ≿₁ c` implies that `p ≿₂ c`."*
 
-> *"(3) Assume `Eu₁` and `Eu₂` represent `≽₁` and `≽₂`, respectively. The
-> preference relation `≽₁` is more risk averse than `≽₂` if the function
+> *"(3) Assume `Eu₁` and `Eu₂` represent `≿₁` and `≿₂`, respectively. The
+> preference relation `≿₁` is more risk averse than `≿₂` if the function
 > `φ = u₁ ∙ u₂⁻¹` defined by `u₁(t) = φ(u₂(t))`, is concave."*
 
 The book notes their scopes: (1) is meaningful in any space of prizes and for
@@ -162,7 +156,7 @@ triples in the range of `u₂`, with no domain-convexity requirement.
 
 /-- **Definition (1) of "more risk averse"** (Lecture 8, printed p. 117): `≽₁`
 is *more risk averse* than `≽₂` if *"for any lottery `p` and degenerate lottery
-`c`, `p ≽₁ c` implies that `p ≽₂ c`"* — whenever agent 1 weakly prefers a
+`c`, `p ≿₁ c` implies that `p ≿₂ c`"* — whenever agent 1 weakly prefers a
 lottery to a sure prize, so does agent 2. The book notes this definition needs
 neither monetary prizes nor the vNM assumptions. -/
 def _root_.Rubinstein.Lecture01.WeakPreference.MoreRiskAverse
@@ -199,7 +193,7 @@ def IsConcaveTransformOn (u₁ u₂ : ℝ → ℝ) (Z : Set ℝ) : Prop :=
 /-!
 ## The Claim (Lecture 8, printed p. 118) — ledger `L08-C3`
 
-> **Claim:** *"If both `≽₁` and `≽₂` are preference relations on `L(Z)`
+> **Claim:** *"If both `≿₁` and `≿₂` are preference relations on `L(Z)`
 > represented by increasing and continuous vNM utility functions, then the
 > three definitions are equivalent."*
 
@@ -265,38 +259,6 @@ lemma aux_isCE_iff (w : WeakPreference (Lottery Z)) (u : ℝ → ℝ)
     rw [aux_indiff_iff_eq w (Lottery.expectedUtility u) hrep,
       Lottery.expectedUtility_degenerate c hc u]
     exact heq
-
--- (Internal helper for `L08-C3`, not a book item.) The continuous image of the
--- convex prize set `Z` under `u` is convex (`Z` preconnected ⟹ `u '' Z`
--- preconnected in ℝ ⟹ convex).
-lemma aux_image_convex (u : ℝ → ℝ) (hZ : Convex ℝ Z) (hcont : ContinuousOn u Z) :
-    Convex ℝ (u '' Z) := (hZ.isPreconnected.image u hcont).convex
-
--- (Internal helper for `L08-C3`, not a book item.) The expected utility `Eu(p)`
--- lies in `u '' Z`: it is a convex combination of the values `u(z)` (`z` in the
--- support ⊆ `Z`), and `u '' Z` is convex. The IVT content of CE existence.
-lemma aux_eu_mem_image (u : ℝ → ℝ) (hZ : Convex ℝ Z) (hcont : ContinuousOn u Z)
-    (p : Lottery Z) : p.expectedUtility u ∈ u '' Z := by
-  have hconv : Convex ℝ (u '' Z) := aux_image_convex u hZ hcont
-  set T := p.finite_support.toFinset with hTdef
-  have hT : Function.support p.prob ⊆ ↑T := (p.finite_support.coe_toFinset).ge
-  have h0 : ∀ i ∈ T, 0 ≤ p.prob i := fun i _ => p.nonneg i
-  have h1 : ∑ i ∈ T, p.prob i = 1 := Lottery.sum_prob_eq_one p T hT
-  have hmem : ∀ i ∈ T, u i ∈ u '' Z := by
-    intro i hi
-    exact Set.mem_image_of_mem u (p.support_subset (p.finite_support.mem_toFinset.mp hi))
-  have hsum := hconv.sum_mem h0 h1 hmem
-  rw [Lottery.expectedUtility_eq_finsetSum p u T hT]
-  simpa only [smul_eq_mul] using hsum
-
--- (Internal helper for `L08-C3`, not a book item.) **Certainty-equivalent
--- existence**: every lottery `p` has a certainty equivalent under a preference
--- represented by a continuous `Eu u` on a convex `Z`.
-lemma aux_exists_isCE (w : WeakPreference (Lottery Z)) (u : ℝ → ℝ) (hZ : Convex ℝ Z)
-    (hcont : ContinuousOn u Z) (hrep : Represents w (Lottery.expectedUtility u))
-    (p : Lottery Z) : ∃ c, w.IsCertaintyEquivalent p c := by
-  obtain ⟨c, hcZ, hceq⟩ := aux_eu_mem_image u hZ hcont p
-  exact ⟨c, (aux_isCE_iff w u hrep p c).mpr ⟨hcZ, hceq⟩⟩
 
 -- (Internal helper for `L08-C3`, not a book item.) If every lottery's expected
 -- utility is `u c` at some prize `c ∈ Z`, then `u '' Z` is convex.
@@ -510,10 +472,10 @@ lemma aux_two_imp_one (w₁ w₂ : WeakPreference (Lottery Z)) (u₁ u₂ : ℝ 
   rw [hrep₂ _ _, Lottery.expectedUtility_degenerate c hc u₂, ge_iff_le, ← hc₂eq]
   exact (hmono₂.le_iff_le hc hc₂Z).mpr hcc2
 
-/-- **Claim** (Lecture 8, printed p. 118): *"If both `≽₁` and `≽₂` are preference
+/-- **Claim** (Lecture 8, printed p. 118): *"If both `≿₁` and `≿₂` are preference
 relations on `L(Z)` represented by increasing and continuous vNM utility functions, then
 the three definitions are equivalent."* — the pairwise equivalence of the three
-definitions of "`≽₁` is more risk averse than `≽₂`" (printed p. 117): (1)
+definitions of "`≿₁` is more risk averse than `≿₂`" (printed p. 117): (1)
 `MoreRiskAverse`, (2) `MoreRiskAverseCE`, and (3) `IsConcaveTransformOn u₁ u₂ Z` for the
 hypothesized utilities.
 

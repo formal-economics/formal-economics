@@ -100,8 +100,8 @@ ln -s "${REPO}/.lake/packages" "${WT}/.lake/packages"
 
 # The book PDF is gitignored (copyright) so a fresh worktree lacks it, but the
 # extractor / statement-smith need it — symlink it in.
-if [ -f "${REPO}/book/rubinstein.pdf" ]; then
-  ln -sf "${REPO}/book/rubinstein.pdf" "${WT}/book/rubinstein.pdf"
+if [ -f "${REPO}/book/rubinstein.pdf" ] && [ ! -e "${WT}/book/rubinstein.pdf" ]; then
+  ln -s "${REPO}/book/rubinstein.pdf" "${WT}/book/rubinstein.pdf"
 fi
 
 echo "created worktree : ${WT}"

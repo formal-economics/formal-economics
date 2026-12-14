@@ -88,8 +88,8 @@ noncomputable def Lottery.degenerate (x : ℝ) (hx : x ∈ Z) : Lottery Z :=
 ## Expectation and risk aversion (Lecture 8, printed p. 115)
 
 > *"Let `E(p)` be the expectation of the lottery `p`, that is,
-> `E(p) = Σ_{z∈Z} p(z)z`. We say that `≽` is risk averse if for any lottery
-> `p`, `[E(p)] ≽ p`. (This is a limited definition as it applies only in the
+> `E(p) = Σ_{z∈Z} p(z)z`. We say that `≿` is risk averse if for any lottery
+> `p`, `[E(p)] ≿ p`. (This is a limited definition as it applies only in the
 > case that the prizes are one dimensional.)"* (printed p. 115)
 
 ### Modeling decision — `[E(p)]` and the presupposed availability of the mean prize
@@ -147,7 +147,7 @@ noncomputable def Lottery.expectation (p : Lottery Z) : ℝ :=
   ∑ᶠ z, p.prob z * z
 
 /-- **Risk aversion** (Lecture 8, printed p. 115): `≽` is *risk averse* when
-*"for any lottery `p`, `[E(p)] ≽ p`"* — whenever `p`'s expectation is itself an
+*"for any lottery `p`, `[E(p)] ≿ p`"* — whenever `p`'s expectation is itself an
 available prize, the sure prize equal to it is weakly preferred to `p`. The
 availability `E(p) ∈ Z`, which the printed sentence presupposes but does not
 state, is **guarded** — a binder inside the universal the printed sentence
@@ -162,8 +162,8 @@ def _root_.Rubinstein.Lecture01.WeakPreference.RiskAverse
 /-!
 ## The Claim (Lecture 8, printed p. 116) — ledger `L08-C2` and `L08-C2-book`
 
-> **Claim:** *"Let `≽` be a preference on `L(Z)` represented by the vNM
-> utility function `u`. The preference relation `≽` is risk averse iff `u` is
+> **Claim:** *"Let `≿` be a preference on `L(Z)` represented by the vNM
+> utility function `u`. The preference relation `≿` is risk averse iff `u` is
 > concave."* (printed p. 116)
 
 ### Two registered statements, under the two-entry discipline (CLAUDE.md §2.8)
@@ -207,7 +207,7 @@ infinite prize space (printed p. 113).
 **The lecture's p. 113 framing sentence is confronted, not passed over.** It
 reads, verbatim:
 
-> *"We will assume that `≽` satisfies **monotonicity**: if `a > b` then
+> *"We will assume that `≿` satisfies **monotonicity**: if `a > b` then
 > `[a] ≻ [b]`. **From hereon**, the discussion focuses on preference relations
 > over the space of lotteries for which there is an **increasing and
 > continuous** function `u`, such that the preference relation over lotteries
@@ -218,7 +218,7 @@ and `Eu` at all, standing in for the infinite-`Z` axiomatization the book
 declines to give. But **a framing sentence is not a hypothesis supplier**
 (precedent key `P-8`, `ledger/book-reference/_precedents.md`; `L08-C2` is its
 setter): a statement's hypotheses are the conditions its **own** printed sentence
-carries, and p. 116's sentence reads, in full: *"Let `≽` be a preference on `L(Z)`
+carries, and p. 116's sentence reads, in full: *"Let `≿` be a preference on `L(Z)`
 represented by the vNM utility function `u`."* (printed p. 116). So
 monotonicity of `≽`, "`u` increasing" and "`u` continuous" are **not**
 hypothesized here. No artifact is owed for *not* importing — under `P-8` the
@@ -235,11 +235,6 @@ log (`ledger/audit-log/Lecture08.md`):
 * with `Z = ℝ` and a step `u`, the printed biconditional again holds (both
   sides false) while "`u` continuous" fails
   (`importing_continuity_would_exclude`).
-
-The contrast inside the lecture is the book's own: p. 118's Claim (L08-C3)
-prints *"represented by **increasing and continuous** vNM utility functions"*
-in its own statement sentence and its proof uses both, so there the two
-conditions **are** carried.
 
 **"`u` is concave" is Mathlib's `ConcaveOn ℝ Z u`** — the standard notion of
 a concave real function on the prize domain `Z` (the book invokes concavity
@@ -375,7 +370,7 @@ lemma Lottery.expectation_mem_of_convex (hZ : Convex ℝ Z) (p : Lottery Z) :
 
 -- (Internal helper for `L08-C2`, not a book item.) The book's second paragraph
 -- (printed p. 116): *"For all `α ∈ (0,1)` and for all `x, y ∈ Z`, we have by
--- risk aversion `[αx + (1−α)y] ≽ αx ⊕ (1−α)y` and thus
+-- risk aversion `[αx + (1−α)y] ≿ αx ⊕ (1−α)y` and thus
 -- `u(αx + (1−α)y) ≥ αu(x) + (1−α)u(y)`."* Stated in `ConcaveOn`'s own binder
 -- shape, so the assembly below is a pairing. `hZ` is what fires the guard on
 -- `RiskAverse`: it places the two-point lottery's mean `a·x + b·y` in `Z`.
@@ -414,8 +409,8 @@ lemma Lottery.expectedUtility_le_of_concaveOn (u : ℝ → ℝ) (hcon : ConcaveO
   simpa only [smul_eq_mul] using hJ
 
 /-- **Our corrected self-set target for the Claim** (Lecture 8, printed p. 116):
-*"Let `≽` be a preference on `L(Z)` represented by the vNM utility function `u`.
-The preference relation `≽` is risk averse iff `u` is concave."* — a genuine
+*"Let `≿` be a preference on `L(Z)` represented by the vNM utility function `u`.
+The preference relation `≿` is risk averse iff `u` is concave."* — a genuine
 two-way biconditional, on a prize space closed under convex combination.
 
 **`hZ : Convex ℝ Z` is ours, not the book's, and it is disclosed rather than
@@ -464,7 +459,7 @@ is `WeakPreference.RiskAverse`; *"`u` is concave"* is `ConcaveOn ℝ Z u`.
 **Inherited elections, disclosed.** Two of those renderings elect between
 non-equivalent readings of the book's printed words.
 
-1. *"for any lottery `p`, `[E(p)] ≽ p`"* (printed p. 115) → **guarded**, not
+1. *"for any lottery `p`, `[E(p)] ≿ p`"* (printed p. 115) → **guarded**, not
    asserted. **Electing entry:** `L08-C2` — this file's `RiskAverse`, whose
    section comment carries the election and its warrant. **Gate artifact:**
    `guard_reading_falsifies_the_printed_claim`, at finding **F1** of the
@@ -491,8 +486,8 @@ membership of the convex combination in `Z` — the `Δ`-grid instance is silent
 "concave" holds there.
 -/
 
-/-- **Claim** (Lecture 8, printed p. 116): *"Let `≽` be a preference on `L(Z)`
-represented by the vNM utility function `u`. The preference relation `≽` is risk
+/-- **Claim** (Lecture 8, printed p. 116): *"Let `≿` be a preference on `L(Z)`
+represented by the vNM utility function `u`. The preference relation `≿` is risk
 averse iff `u` is concave."* — the printed sentence, registered over a generic
 prize space exactly as the book states it, with **no** condition on `Z` and
 nothing else added.

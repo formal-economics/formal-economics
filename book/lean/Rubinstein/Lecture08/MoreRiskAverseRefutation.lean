@@ -14,6 +14,7 @@ registers it — `Rubinstein.Lecture01.WeakPreference.moreRiskAverse_tfae`, in
 
 import Rubinstein.Lecture08.MoreRiskAverse
 import Rubinstein.Lecture08.RiskAversion
+import Mathlib.Topology.Algebra.Ring.Real
 
 namespace Rubinstein.Lecture08
 
@@ -95,7 +96,7 @@ lemma aux_steep_moreRiskAverseCE :
 /-- **Ledger `L08-C3-refute`, principal declaration.** Not every infinite prize space `Z`
 satisfies the statement `WeakPreference.moreRiskAverse_tfae` (ledger `L08-C3`) with its
 hypothesis `hCE` deleted. -/
-theorem moreRiskAverse_tfae_book_is_false :
+theorem moreRiskAverse_tfae_without_ce_existence_is_false :
     ∃ Z : Set ℝ, Z.Infinite ∧
       ¬ ∀ (w₁ w₂ : WeakPreference (Lottery Z)) (u₁ u₂ : ℝ → ℝ),
         StrictMonoOn u₁ Z → StrictMonoOn u₂ Z →
@@ -135,7 +136,7 @@ theorem moreRiskAverse_iff_moreRiskAverseCE_is_false :
 /-- **Ledger `L08-C3-refute`, third declaration.** For every `C`, not every infinite prize
 space `Z` satisfies the statement `WeakPreference.moreRiskAverse_tfae` (ledger `L08-C3`)
 with its hypothesis `hCE` deleted and its list entry (3) replaced by `C u₁ u₂ Z`. -/
-theorem moreRiskAverse_tfae_is_false_for_any_third_entry
+theorem moreRiskAverse_tfae_without_ce_existence_is_false_for_any_third_entry
     (C : (ℝ → ℝ) → (ℝ → ℝ) → Set ℝ → Prop) :
     ∃ Z : Set ℝ, Z.Infinite ∧
       ¬ ∀ (w₁ w₂ : WeakPreference (Lottery Z)) (u₁ u₂ : ℝ → ℝ),

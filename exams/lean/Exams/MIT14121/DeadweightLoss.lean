@@ -9,6 +9,7 @@ Printed text and hypothesis correspondence: `ledger/exam-reference/MIT14121-PS5.
 -/
 
 import Rubinstein.Lecture05.ConsumerProblem
+import Exams.MIT14121.CESDemand
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Order.Filter.Extr
@@ -451,15 +452,6 @@ theorem hasDerivAt_deadweightLoss_iff {n : ℕ}
     (aux_dwl_antitoneOn_hicksian u p0 u0 h0
       {r | IsHicksianDemand u (Function.update p0 0 r) u0 (h0 r)} fun _ hr => hr) hh0
 
-/-- **The solutions of the utility maximization problem**: `x` solves the problem at prices `p`
-and wealth `w` when `x` lies in the budget set `Rubinstein.Lecture05.budgetSet p w` and `u x` is
-the greatest value of `u` on that set (Mathlib's `IsMaxOn`). Printed text:
-`ledger/exam-reference/MIT14121-PS5.md`, entry `MIT5-P1-T1-dwl`, the `— (definiens) —` row for
-`IsWalrasianDemand`. -/
-def IsWalrasianDemand {L : ℕ} (u : ↥(Rubinstein.Lecture04.nonnegOrthant L) → ℝ)
-    (p : Fin L → ℝ) (w : ℝ) (x : ↥(Rubinstein.Lecture04.nonnegOrthant L)) : Prop :=
-  x ∈ Rubinstein.Lecture05.budgetSet p w ∧ IsMaxOn u (Rubinstein.Lecture05.budgetSet p w) x
-
 /-- **The answer form `F` of the deadweight loss of the tax**, at the good-1 coordinate `X₁` of
 the Walrasian bundle and the expenditure `E`, each a function of the tax, the tax `t` and the real
 `D`: `E` has a derivative `b` at `t`, and either `X₁` has a derivative `k` at `t` and
@@ -592,7 +584,7 @@ theorem hasDerivAt_taxDeadweightLoss_iff {n : ℕ}
     (t : ℝ) (ht : 0 < p0 0 + t)
     (X : ℝ → ↥(Rubinstein.Lecture04.nonnegOrthant (n + 1)))
     (hX : ∃ δ > 0, ∀ s, |s - t| < δ →
-      IsWalrasianDemand u (Function.update p0 0 (p0 0 + s)) w (X s))
+      X s ∈ Exams.MIT14121.PS3.walrasianDemand u (Function.update p0 0 (p0 0 + s)) w)
     (hXz : ∃ δ > 0, ∀ s, |s - t| < δ → u ⟨0, fun _ => le_refl 0⟩ < u (X s))
     (hvDiff : DifferentiableAt ℝ (fun s => u (X s)) t)
     (E : ℝ → ℝ)

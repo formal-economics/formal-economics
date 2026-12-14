@@ -1043,7 +1043,7 @@ A red-line list of what is absolutely forbidden. Scan it and you know the bounda
 **General safety**
 
 - **1. Never run `git push` unless the user explicitly asks for it.**
-- **2. Never edit `.gitignore` on your own** — if it is genuinely necessary, tell the user first. (It excludes the book PDF, to keep that copyrighted file out of any public repository.)
+- **2. Never edit `.gitignore` on your own** — if it is genuinely necessary, tell the user first. (The source PDFs are copyrighted; `.gitignore` keeps them out of the repository.)
 - **3. Never use `axiom` or `admit`.** A genuine TODO is a `sorry`, and any non-trivial one must be lifted onto a named top-level lemma (§2.7).
 
 **Faithfulness — the project's core**

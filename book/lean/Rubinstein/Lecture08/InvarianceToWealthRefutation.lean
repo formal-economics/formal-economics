@@ -529,7 +529,7 @@ lemma aux_c4r_witness_not_concl :
 /-- **Ledger `L08-C4-refute`, principal declaration.** Not every infinite prize space `Z`
 satisfies the Claim of `WeakPreference.utility_exponential_or_linear` (ledger `L08-C4`)
 stated over `Z`, with invariance to wealth at every admissible wealth level. -/
-theorem utility_exponential_or_linear_book_is_false :
+theorem utility_exponential_or_linear_on_prize_space_is_false :
     ∃ Z : Set ℝ, Z.Infinite ∧ ¬ ∀ (w : WeakPreference (Lottery Z)) (u : ℝ → ℝ),
         Represents w (Lottery.expectedUtility u) →
         (∀ (a b : ℝ) (ha : a ∈ Z) (hb : b ∈ Z), b < a →
@@ -574,7 +574,7 @@ theorem utility_exponential_or_linear_or_rpow_is_false :
 /-- **Ledger `L08-C4-refute`, third declaration.** Not every infinite prize space `Z`
 satisfies the statement of the principal declaration with its invariance-to-wealth
 hypothesis restricted to wealth levels `v ∈ Z`, `v' ∈ Z`. -/
-theorem utility_exponential_or_linear_is_false_wealth_level_prize :
+theorem utility_exponential_or_linear_on_prize_space_is_false_wealth_level_prize :
     ∃ Z : Set ℝ, Z.Infinite ∧ ¬ ∀ (w : WeakPreference (Lottery Z)) (u : ℝ → ℝ),
         Represents w (Lottery.expectedUtility u) →
         (∀ (a b : ℝ) (ha : a ∈ Z) (hb : b ∈ Z), b < a →
@@ -596,7 +596,7 @@ theorem utility_exponential_or_linear_is_false_wealth_level_prize :
 satisfies the statement of the principal declaration with its invariance-to-wealth
 hypothesis restricted to wealth levels `v`, `v'` whose translation carries `Z` into
 itself. -/
-theorem utility_exponential_or_linear_is_false_translation_closed :
+theorem utility_exponential_or_linear_on_prize_space_is_false_translation_closed :
     ∃ Z : Set ℝ, Z.Infinite ∧ ¬ ∀ (w : WeakPreference (Lottery Z)) (u : ℝ → ℝ),
         Represents w (Lottery.expectedUtility u) →
         (∀ (a b : ℝ) (ha : a ∈ Z) (hb : b ∈ Z), b < a →
@@ -618,7 +618,7 @@ theorem utility_exponential_or_linear_is_false_translation_closed :
 satisfies the statement of the principal declaration with its invariance-to-wealth
 hypothesis stated on lotteries over `ℝ`, each shifted by `Lottery.shift` to a lottery
 over `Z`. -/
-theorem utility_exponential_or_linear_is_false_change_lotteries :
+theorem utility_exponential_or_linear_on_prize_space_is_false_change_lotteries :
     ∃ Z : Set ℝ, Z.Infinite ∧ ¬ ∀ (w : WeakPreference (Lottery Z)) (u : ℝ → ℝ),
         Represents w (Lottery.expectedUtility u) →
         (∀ (a b : ℝ) (ha : a ∈ Z) (hb : b ∈ Z), b < a →

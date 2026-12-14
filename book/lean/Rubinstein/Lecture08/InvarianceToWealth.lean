@@ -41,7 +41,7 @@ its printed proof, for an arbitrary `Δ > 0`, confines the prize space to the `�
 carrier row), and a set of reals contains that grid for every `Δ > 0` exactly when it
 is `ℝ` — a real `x ≠ 0` lies in the grid of step `|x|`, and `0` in every grid. Without
 the condition the statement is false:
-`Rubinstein.Lecture08.utility_exponential_or_linear_book_is_false` (ledger
+`Rubinstein.Lecture08.utility_exponential_or_linear_on_prize_space_is_false` (ledger
 `L08-C4-refute`).
 
 Imports (narrow, CLAUDE.md §3.4): `Rubinstein.Lecture08.RiskAversion` supplies
@@ -109,11 +109,11 @@ By the *doctrine of consequentialism* (printed p. 121), an agent's preference
 `≽_w` over lotteries interpreted as *changes* in wealth, starting from wealth
 `w`, is derived from a single preference `≽` over final wealth levels by
 
-> *"`p ≽_w q` iff `w + p ≽ w + q`"* (printed p. 121).
+> *"`p ≿_w q` iff `w + p ≿ w + q`"* (printed p. 121).
 
-> *"We say that the preference relation `≽` exhibits invariance to wealth (often
+> *"We say that the preference relation `≿` exhibits invariance to wealth (often
 > called constant absolute risk aversion) if the induced preference relation
-> `≽_w` is independent of `w`, that is, `(w + p) ≽ (w + q)` is true or false
+> `≿_w` is independent of `w`, that is, `(w + p) ≿ (w + q)` is true or false
 > independent of `w`."* (printed p. 121)
 
 `InvariantToWealth` states this directly: for all lotteries `p, q` and all wealth
@@ -143,7 +143,7 @@ strictly preferred: `a > b` implies `[a] ≻ [b]`, with `≻` the asymmetric par
 representation `hrep` this is **the same condition** as `u` strictly increasing:
 `Eu([a]) = u a`, so `[a] ≻ [b]` reads `u a > u b`, for exactly the pairs `b < a`.
 So the single hypothesis carries the strict-increasing content **once**,
-on `≽` — as the Claim's own sentence phrases it (*"the preferences `≽`, which are
+on `≽` — as the Claim's own sentence phrases it (*"the preferences `≿`, which are
 monotonic …"*, printed p. 122) — and it is not doubled with a separate
 `StrictMono u` (extractor flag 2).
 -/
@@ -162,7 +162,7 @@ def _root_.Rubinstein.Lecture01.WeakPreference.MonotonicInMoney
 /-!
 ## The Claim (Lecture 8, printed p. 122) — ledger `L08-C4`
 
-> **Claim:** *"Assume that `Eu` represents the preferences `≽`, which are
+> **Claim:** *"Assume that `Eu` represents the preferences `≿`, which are
 > monotonic and exhibit risk aversion and invariance to wealth. Then `u` must be
 > exponential or linear."*
 
@@ -188,7 +188,7 @@ is a permitted conclusion, not a contradiction (extractor flag 6). `RiskAverse`
 asserted readings are the **same proposition** — the membership `E(p) ∈ ℝ` holds
 of every `p`, so guarding the comparison by it and asserting it alongside the
 comparison come to the same thing — so the hypothesis carries the book's
-unrestricted *"for any lottery `p`, `[E(p)] ≽ p`"* and nothing beyond it, and
+unrestricted *"for any lottery `p`, `[E(p)] ≿ p`"* and nothing beyond it, and
 this statement is untouched by which of the two `RiskAverse` renders.
 
 **Neither "continuous" nor "increasing" is imported onto `u`** (precedent key
@@ -623,7 +623,7 @@ lemma aux_unbounded_linear (u : ℝ → ℝ) (hsm : StrictMono u)
   linarith [hx]
 
 /-- **Claim** (Lecture 8, printed p. 122): *"Assume that `Eu` represents the
-preferences `≽`, which are monotonic and exhibit risk aversion and invariance to
+preferences `≿`, which are monotonic and exhibit risk aversion and invariance to
 wealth. Then `u` must be exponential or linear."* — the representing utility `u`
 is **linear** (`u(x) = a + b·x`, the risk-neutral boundary case) or
 **exponential / CARA** (`u(x) = a − b·e^{−αx}` with `α > 0`).
@@ -671,7 +671,7 @@ into the prize space by the translation, so that the wealth-shifted lottery `v +
 lottery over `Z`.
 
 This is exactly the condition under which the book's `w + p` denotes something, and
-so exactly the range over which its *"`(w + p) ≽ (w + q)` is true or false
+so exactly the range over which its *"`(w + p) ≿ (w + q)` is true or false
 independent of `w`"* is meaningful: the widest such range. Printed p. 121 prints no
 restriction on `w`, and no condition on `Z` enters through this notion. **Whether
 the book's `w` ranges this widely, or only over wealth levels that are prizes, or
