@@ -22,6 +22,16 @@ import Papers.KamenicaGentzkow2011.SenderBenefit
 import Papers.KamenicaGentzkow2011.InducedDominance
 import Papers.KamenicaGentzkow2011.BestAttainable
 import Papers.KamenicaGentzkow2011.ExpectedState
+import Papers.Myerson1981.Grid
+import Papers.Myerson1981.Iron
+import Papers.Myerson1981.Product
+import Papers.Myerson1981.Auction
+import Papers.Myerson1981.Order
+import Papers.Myerson1981.Gap
+import Papers.Myerson1981.Competition
+import Papers.Myerson1981.Wedges
+import Papers.Myerson1981.Binary
+import Papers.BulowKlemperer1996.Comparison
 import Papers.KahnemanTversky1979.Prospects
 import Papers.KahnemanTversky1979.ExpectedUtility
 import Papers.KahnemanTversky1979.AssetIntegration

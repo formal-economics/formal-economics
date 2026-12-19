@@ -10,6 +10,8 @@ record file (`<Folder>.md`) and the Lean namespace (`Papers.<Folder>`) share one
 | `Holmstrom1979` | Bengt Holmström, "Moral Hazard and Observability," *The Bell Journal of Economics* 10(1), Spring 1979, pp. 74–91. <https://doi.org/10.2307/3003320> |
 | `KahnemanTversky1979` | Daniel Kahneman and Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk," *Econometrica* 47(2), March 1979, pp. 263–291. <https://doi.org/10.2307/1914185> |
 | `KamenicaGentzkow2011` | Emir Kamenica and Matthew Gentzkow, "Bayesian Persuasion," *American Economic Review* 101(6), October 2011, pp. 2590–2615. <https://doi.org/10.1257/aer.101.6.2590> |
+| `Myerson1981` | Roger B. Myerson, [Optimal Auction Design](https://doi.org/10.1287/moor.6.1.58), *Mathematics of Operations Research* 6(1), 1981, pp. 58–73. Finite private values with a common law. |
+| `BulowKlemperer1996` | Jeremy Bulow and Paul Klemperer, [Auctions versus Negotiations](https://www.nber.org/papers/w4608), *American Economic Review* 86(1), 1996, pp. 180–194. Finite-support comparisons and counterexamples. |
 | `RichterRubinstein2019` | Michael Richter and Ariel Rubinstein, "Convex preferences: A new definition," *Theoretical Economics* 14(4), November 2019, pp. 1169–1183. <https://doi.org/10.3982/TE3286> |
 
 In `../ledger/STATUS.md` the items of these papers have the IDs `H79-…`, `KT79-…`,
