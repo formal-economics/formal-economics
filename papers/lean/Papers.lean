@@ -2,6 +2,8 @@
 Root import file of the library `Papers` (`papers/lean/Papers/README.md`).
 -/
 
+import Papers.Akerlof1970.Cascade
+import Papers.Spence1973.Signaling
 import Papers.RichterRubinstein2019.LambdaConvexity
 import Papers.RichterRubinstein2019.AlgebraicLinearOrderings
 import Papers.RichterRubinstein2019.LambdaConvexityComparison

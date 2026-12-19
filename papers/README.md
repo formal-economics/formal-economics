@@ -8,6 +8,8 @@ record file (`<Folder>.md`) and the Lean namespace (`Papers.<Folder>`) share one
 | Folder | Paper |
 |---|---|
 | `Holmstrom1979` | Bengt Holmström, "Moral Hazard and Observability," *The Bell Journal of Economics* 10(1), Spring 1979, pp. 74–91. <https://doi.org/10.2307/3003320> |
+| `Akerlof1970` | George A. Akerlof, [The Market for “Lemons”: Quality Uncertainty and the Market Mechanism](https://doi.org/10.2307/1879431), *Quarterly Journal of Economics* 84(3), 1970, pp. 488–500. Finite repricing model. |
+| `Spence1973` | Michael Spence, [Job Market Signaling](https://doi.org/10.2307/1882010), *Quarterly Journal of Economics* 87(3), 1973, pp. 355–374. Two types with linear education costs. |
 | `KahnemanTversky1979` | Daniel Kahneman and Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk," *Econometrica* 47(2), March 1979, pp. 263–291. <https://doi.org/10.2307/1914185> |
 | `KamenicaGentzkow2011` | Emir Kamenica and Matthew Gentzkow, "Bayesian Persuasion," *American Economic Review* 101(6), October 2011, pp. 2590–2615. <https://doi.org/10.1257/aer.101.6.2590> |
 | `RichterRubinstein2019` | Michael Richter and Ariel Rubinstein, "Convex preferences: A new definition," *Theoretical Economics* 14(4), November 2019, pp. 1169–1183. <https://doi.org/10.3982/TE3286> |
