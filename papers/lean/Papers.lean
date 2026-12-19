@@ -5,6 +5,10 @@ Root import file of the library `Papers` (`papers/lean/Papers/README.md`).
 import Papers.RichterRubinstein2019.LambdaConvexity
 import Papers.RichterRubinstein2019.AlgebraicLinearOrderings
 import Papers.RichterRubinstein2019.LambdaConvexityComparison
+import Papers.Nash1950.Product
+import Papers.Rubinstein1982.Offers
+import Papers.Rubinstein1982.Horizon
+import Papers.BinmoreRubinsteinWolinsky1986.Patience
 import Papers.KamenicaGentzkow2011.Environment
 import Papers.KamenicaGentzkow2011.Signal
 import Papers.KamenicaGentzkow2011.Equilibrium
