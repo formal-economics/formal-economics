@@ -83,3 +83,6 @@ import Papers.Holmstrom1979.ValueOfAdditionalSignal
 import Papers.Holmstrom1979.ValueOfInformation
 import Papers.Holmstrom1979.ValueOfInformationNecessity
 import Papers.Holmstrom1979.ValueOfInformationSufficiency
+import Papers.Shapley1953.Characterization
+import Papers.Shapley1953.Frontier
+import Papers.Shapley1953.Nucleolus

@@ -7,6 +7,7 @@ record file (`<Folder>.md`) and the Lean namespace (`Papers.<Folder>`) share one
 
 | Folder | Paper |
 |---|---|
+| `Shapley1953` | Lloyd S. Shapley, “A Value for n-Person Games” (1953), [On Balanced Sets and Cores](https://doi.org/10.1002/nav.3800140404) (1967) and “Cores of Convex Games” (1971). [Modern formulations and core repair](Shapley1953/main.tex). |
 | `Holmstrom1979` | Bengt Holmström, "Moral Hazard and Observability," *The Bell Journal of Economics* 10(1), Spring 1979, pp. 74–91. <https://doi.org/10.2307/3003320> |
 | `KahnemanTversky1979` | Daniel Kahneman and Amos Tversky, "Prospect Theory: An Analysis of Decision under Risk," *Econometrica* 47(2), March 1979, pp. 263–291. <https://doi.org/10.2307/1914185> |
 | `KamenicaGentzkow2011` | Emir Kamenica and Matthew Gentzkow, "Bayesian Persuasion," *American Economic Review* 101(6), October 2011, pp. 2590–2615. <https://doi.org/10.1257/aer.101.6.2590> |

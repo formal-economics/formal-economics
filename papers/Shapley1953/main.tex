@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.02in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183249}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{rust}{HTML}{AB4625}
+\hypersetup{pdfauthor={Ronak Patel (Avon Labs)},pdftitle={How much does a stable split cost?},pdfsubject={Cooperative games, Shapley value and joint core repair}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}COOPERATIVE GAMES}
+\fancyhead[R]{\small\color{ink}How much does a stable split cost?}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\parttitle}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\rep}{\mathrm{R}}
+\newcommand{\record}[1]{\par\medskip\noindent{\color{teal}\small Lean declarations}\quad{\small #1}\par}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{teal}\small COOPERATIVE GAME THEORY\hfill FORMAL METHODS}
+\par\vspace{8pt}\hrule height .65pt\vspace{16pt}
+\noindent{\huge\bfseries\color{ink}How much does a stable split cost?}\par
+\vspace{6pt}
+\noindent{\large\color{teal}The Shapley value, balancedness and the joint cost of core repair}
+\par\vspace{15pt}
+
+\noindent{\normalsize\bfseries Ronak Patel}\quad{\normalsize Avon Labs}\quad{\small\texttt{ronak@avonlabs.com}}\par\vspace{12pt}
+\noindent\textbf{Abstract.}
+A coalition can be kept together by raising the available budget or by charging groups that leave. Suppose we know the minimum cost of each policy used alone. What do these two numbers reveal about a policy using both?
+For anonymous transferable-utility games we identify the policies that can succeed for some compatible game and those that succeed for every compatible game. We also characterize every possible sup-norm distance to a game with nonempty core. A single construction attains all intermediate distances. Without anonymity, we give two-sided bounds and prove a sharp factor of $n-1$ for the first excess when singleton guarantees are imposed. Lean verifies these results together with the value characterizations of Shapley and Young, the convex-game vertex theorem and both directions of the Bondareva--Shapley theorem.
+\parttitle{What two price quotes reveal}
+Consider six participants sharing revenue. A sponsor learns that stability can be achieved with one extra unit per participant, or with a charge of $5/2$ on each departing group. Both amounts are minimal. Would half a unit per participant and a departure charge of $3/4$ suffice?
+
+Even when worth depends only on group size, the answer can go either way. At this budget, the smallest compatible charge is $1/2$ and the charge that guarantees success is $1$. The missing information is how much intermediate-sized groups can earn. Sections 9 and 10 give the complete test and construct witnesses.
+
+\lead{Scope of the contribution.}
+We take the classical allocation and core theorems as foundations. The endpoint comparison is known \cite{meir}. Our question fixes both endpoints and varies the game. We study the resulting set of mixed policies and distances, and separately quantify the effect of imposing individual rationality. The results concern transferable payoffs. Outside options, indivisibilities and the collection of an actual departure charge require their own models.
+
+\lead{Keywords.} Shapley value, convex games, balanced collections, least core, nucleolus, partial identification, Lean 4.
+
+\clearpage
+\parttitle{Games, orders and allocation rules}
+Let $N$ be a finite nonempty set of $n$ players. A normalized game is a function $v:2^N\to\R$ with $v(\varnothing)=0$. Write $x(S)=\sum_{i\in S}x_i$ and $\PP=\{S: \varnothing\ne S\subsetneq N\}$. Transfers may be negative. The core is
+\[
+ \C(v)=\{x\in\R^N:x(N)=v(N),\ x(S)\ge v(S)\text{ for every }S\}.
+\]
+The excess $v(S)-x(S)$ measures a group's gain from leaving. A rule $f$ assigns a vector to each normalized game on this fixed player set. The formal carrier allows every set function and restricts the axioms and conclusions to normalized inputs.
+
+For $i\notin S$, put $\Delta_i v(S)=v(S\cup\{i\})-v(S)$. A permutation $p$ gives each player a distinct rank. Let $P_i^p=\{j:p(j)<p(i)\}$. Define
+\[
+ m_i^p(v)=\Delta_i v(P_i^p),\qquad
+ \ph_i(v)=\frac1{n!}\sum_p m_i^p(v).
+\]
+Any fixed linear ordering of labels supplies ranks. Relabelling the ranks permutes the terms of the average. No distribution over realized sequences needs to be estimated.
+
+\lead{Restrictions on a rule.}
+Efficiency requires $f(v)(N)=v(N)$. Players $i,j$ are twins if adding either to any set excluding both gives the same worth. Symmetry requires equal pay for twins. A null player has every increment zero and the null-player axiom pays that player zero. Additivity requires $f(v+w)=f(v)+f(w)$. Strong monotonicity requires
+\[
+ \bigl[\Delta_i v(S)\le\Delta_i w(S)\ \text{for all }S\subseteq N\setminus\{i\}\bigr]
+ \ \Longrightarrow\ f_i(v)\le f_i(w).
+\]
+Marginality replaces both inequalities by equalities. Strong monotonicity implies marginality by comparing both ways. Additivity and the null axiom imply it too, since $i$ is null in $v-w$ whenever the two increment functions agree.
+
+\lead{Direct verification.}
+Every initial segment of an order receives precisely its worth by telescoping. The full segment gives efficiency. Swapping two twins in the order pairs their increments, proving symmetry of the average. Nullity, additivity and strong monotonicity follow term by term. A single order may treat twins differently.
+
+\record{\id{telescope}, \id{swap\_marginal}, \id{phi\_symmetric}, \id{phi\_strong}, \id{phi\_add}, \id{phi\_null}.}
+
+\clearpage
+\parttitle{Two characterizations from one induction}
+For $T\ne\varnothing$ set $u_T(S)=\one_{\{T\subseteq S\}}$. Each normalized game can be expanded as $v=\sum_{T\ne\varnothing}c_Tu_T$. In fact, solving in increasing order of cardinality gives
+\[
+ c_T=v(T)-\sum_{\varnothing\ne U\subsetneq T}c_U.
+\]
+Deleting a largest remaining set before recursion implements the same triangular argument. Its new coefficient cannot affect any previously fitted set.
+
+\begin{thm}[Shapley and Young, fixed-population form]
+On the full domain of normalized real games, each of the following systems characterizes $\ph$ uniquely.
+\begin{enumerate}
+\item Efficiency, symmetry, the null-player axiom and additivity.
+\item Efficiency, symmetry and strong monotonicity.
+\end{enumerate}
+Moreover, $\displaystyle\ph_i(v)=\sum_{T\ni i}c_T/|T|$.
+\end{thm}
+\begin{proof}
+By Section 2 it suffices to prove uniqueness under efficiency, symmetry and marginality. For any finite family $A$ of nonempty coalitions, compare $f$ with $\ph$ on $\sum_{T\in A} c_Tu_T$. Induct on $|A|$, allowing zero and negative coefficients.
+
+If $i$ is missing from some $T\in A$, remove that term. All increments of $i$ are unchanged. Marginality for both rules and the induction hypothesis identify $i$'s payoff. Each remaining player belongs to every set in $A$. Two such players are twins, because a coalition missing either of them has worth zero. The differences $f_i-\ph_i$ are therefore constant among the remaining players. They sum to zero by efficiency and agreement elsewhere. This argument includes the empty family, where all players are twins.
+
+On $c_Tu_T$ all outsiders are null and the members of $T$ are twins. Their payoffs sum to $c_T$, so each gets $c_T/|T|$. Finite additivity of $\ph$ yields the stated formula.
+\end{proof}
+
+The formulations in \cite{shapley,young} motivate the two systems. We use the modern twin and null-player formulation on a fixed population. The proof never assumes real homogeneity, continuity or additivity in the second system. Restricting the domain to convex games would require another argument since deleting a term can leave that domain.
+
+\record{\id{expansion}, \id{marginality\_unique}, \id{shapley1953}, \id{young1985}, \id{dividend\_formula}.}
+
+\clearpage
+\parttitle{Which allocations are vertices?}
+Convexity of a game means supermodularity,
+\[
+ v(A)+v(B)\le v(A\cup B)+v(A\cap B).
+\]
+Taking $A=S\cup\{i\}$ and $B=T$ shows that $\Delta_i v(S)\le\Delta_i v(T)$ whenever $S\subseteq T$ and $i\notin T$. This condition allows equal increments.
+
+\begin{thm}[Convex-game vertices, after Shapley \cite{convex}]
+For normalized supermodular games the core vertices are exactly the permutation marginal vectors. Several permutations can give the same vertex.
+\end{thm}
+\begin{proof}
+Fix an order. Within any $S$, sum the increments along its induced order. They telescope to $v(S)$. Giving each entrant its full predecessor set can only increase the sum. This proves core membership, with equality at every prefix. If a marginal vector is an interior mixture of two core points, both points must be tight on all prefixes. Taking consecutive differences forces both points to equal that vector.
+
+For the converse fix a vertex $x$ and let $A$ consist of all $x$-tight coalitions. Put $w_i=|\{S\in A:i\in S\}|$ and order players by decreasing $w_i$. The resulting marginal vector $m$ minimizes $w\cdot y$ over the core. Indeed, with $w_{n+1}=0$ and prefixes $P_j$, the identity
+\[
+ w\cdot y=\sum_{j=1}^n(w_j-w_{j+1})y(P_j)
+\]
+has nonnegative coefficients and $m$ minimizes each prefix total. Also $w\cdot y=\sum_{S\in A}y(S)$, whose minimum is attained at $x$. Consequently $m$ is tight on every member of $A$.
+
+For sufficiently small $0<\theta<1$, the vector $z=(x-\theta m)/(1-\theta)$ remains in the core. Tight inequalities are preserved. For each positive slack of $m$, choose $\theta$ below the ratio of the slack of $x$ to that of $m$. There are only finitely many ratios and each is positive. Efficiency is preserved as well. Now $x=\theta m+(1-\theta)z$ and extremality forces $x=m$.
+\end{proof}
+The proof needs no generic perturbation of the game. Equal rank weights may be broken arbitrarily. The same segment argument will locate $\ph$ inside the core.
+
+\record{\id{marginal\_core}, \id{greedy}, \id{extend\_segment}, \id{vertex\_iff}.}
+
+\clearpage
+\parttitle{A barycenter with multiplicities}
+Let $V$ be the set of distinct vertices and $a_x=|\{p:m^p=x\}|$. Grouping the orders of Section 4 by their marginal vectors gives
+\[
+ \ph=\sum_{x\in V}\frac{a_x}{n!}x .
+\]
+Each weight is positive. A coalition is tight at $\ph$ exactly when it is tight at every vertex. More explicitly,
+\[
+ \ph(S)>v(S)\quad\Longleftrightarrow\quad v(S)+v(N\setminus S)<v(N).
+\]
+For the forward direction use efficiency and the complement constraint. For the converse put the complement first in one order. Its payoff is then exactly its worth, leaving strict slack for $S$. No other order has negative slack.
+
+If $S$ is tight at $\ph$, the complement equality forces $S$ to be tight at every core point. Hence any core point $y$ can replace $m$ in the segment argument with $x=\ph$. This is the relative-interior property, including when the core is a singleton. For additive games every constraint is tight.
+
+\begin{center}
+\input{vertices.tex}
+\end{center}
+\noindent{\small\textbf{Figure 1.} Core of $u_{\{1,2\}}+u_{\{1,2,3\}}$ projected onto the first two payoffs. Axis labels give the nonzero coordinate and the number of orders. The third coordinate is $2-x_1-x_2$.}
+
+\lead{Why the weights matter.}
+The vertices $(2,0,0)$ and $(0,2,0)$ each occur twice. The other two, $(1,0,1)$ and $(0,1,1)$, occur once each. The order average is $(5/6,5/6,1/3)$, whereas the uniform mean over distinct vertices is $(3/4,3/4,1/2)$. Both lie in the core. Only the first is the Shapley value.
+
+\record{\id{vertex\_barycenter}, \id{phi\_relative}, \id{strict\_iff}.}
+
+\clearpage
+\parttitle{Balancedness by finite elimination}
+A balanced system on $A\subseteq\PP$ assigns weights $w_S\ge0$ with $\sum_{S\ni i}w_S=1$ for every player. Denote its set by $\B_A$. The accounting identity
+\[
+ \sum_{S\in A}w_S x(S)=\sum_{i\in N}x_i\sum_{S\in A:i\in S}w_S
+\]
+holds for arbitrary weights. Write $w\cdot v=\sum_{S\in A}w_S v(S)$.
+\begin{thm}[Bondareva--Shapley \cite{bond,balanced}]
+For demands on nonempty coalitions in $A$ and a budget $b$, there exists a real allocation with $x(N)=b$ and $x(S)\ge v(S)$ for $S\in A$ if and only if $w\cdot v\le b$ for all $w\in\B_A$. Taking $A=\PP$ and $b=v(N)$ characterizes nonempty core for normalized games.
+\end{thm}
+\begin{proof}
+Necessity follows from accounting. For sufficiency represent all inequalities by rows $r\cdot x\ge d$, including both signs of the budget equation. Keep a certificate for each row,
+\[
+ r_i=\sum_{S\ni i}w_S-k,\qquad d=w\cdot v-kb,
+ \qquad w\ge0,\quad k\in\R .
+\]
+The original rows have these certificates and nonnegative combinations preserve them. If $r=0$, then $k$ is the common coverage. It is nonnegative since $N$ has a player. If $k=0$, nonempty coalitions force every weight to be zero. If $k>0$, apply the hypothesis to $w/k$. In both cases $d\le0$.
+
+Eliminate one coordinate at a time. Keep rows with zero coefficient and combine every positive row of coefficient $a$ with every negative row of coefficient $b'$ using factors $-b'$ and $a$. These rows say that each lower bound on the eliminated coordinate is at most each upper bound. After the last elimination the zero-row check applies. Back substitution succeeds by taking the greatest lower bound in the finite list, or the smallest upper bound if only upper bounds exist, or zero if both lists are empty.
+\end{proof}
+The grand coalition is already enforced by efficiency. Empty worth is used only in returning to all core inequalities. The alternative also works if $\B_A$ is empty.
+
+\record{\id{interval}, \id{eliminate}, \id{zero\_cert}, \id{duality}, \id{bondareva\_shapley}.}
+
+\clearpage
+\parttitle{The price of a repair}
+Let $\rep_v(s,t)$ mean that some allocation satisfies
+\[
+ x(N)=v(N)+ns,\qquad x(S)\ge v(S)-t \quad(S\in\PP).
+\]
+The sponsor pays $ns$ in total, while $t$ is a fixed deduction from the outside option of any departing group, including a singleton. No revenue from that deduction is credited to the sponsor. We use nonnegative policy instruments. Write $\B=\B_{\PP}$ and set
+\[
+ M(w)=\sum_{S\in\PP}w_S,\qquad G_v(w)=w\cdot v-v(N).
+\]
+Theorem 3 applied to the modified demands gives the exact test
+\begin{equation}
+ \rep_v(s,t)\ \Longleftrightarrow\
+ G_v(w)\le ns+M(w)t\qquad(w\in\B).
+ \label{test}
+\end{equation}
+Summing coverage over players gives $\sum_S |S|w_S=n$, so $M\le n\le(n-1)M$. When $n=1$ there are no balanced systems on proper groups and all prices below are zero.
+
+\begin{prop}[Directional price]
+For $a,b\ge0$ with $a+b\ge1$, the minimum $r\ge0$ such that $\rep_v(ar,br)$ holds is
+\[
+ P_v(a,b)=\sup\left(\{0\}\cup
+ \left\{\frac{G_v(w)}{na+M(w)b}: w\in\B\right\}\right).
+\]
+\end{prop}
+\begin{proof}
+The denominator is at least one. Numerators are bounded above by $n\max_S |v(S)|+|v(N)|$. By \eqref{test}, feasible nonnegative rates are precisely the upper bounds of the displayed set. Its supremum is itself feasible. Rescaling units covers any nonzero nonnegative direction.
+\end{proof}
+
+\lead{Three useful prices.}
+Write $c=P_v(1,0)$ for the minimum subsidy per participant, $e=P_v(0,1)$ for the minimum uniform charge, and $D=P_v(1/n,1)$ for a simultaneous one-unit change of both total budget and outside options. Thus $e$ is the nonnegative least-core tolerance on efficient transfers. When the core is empty it equals the ordinary first minimax excess even if negative tolerances were allowed. Its value is zero exactly when the core is nonempty.
+
+\record{\id{mass\_bounds}, \id{repair\_iff}, \id{price\_iff}, \id{no\_tax}.}
+
+\clearpage
+\parttitle{Two distances to a balanced game}
+Let $\mathcal G$ be the set of normalized games with nonempty core and put $\|u-v\|_\infty=\max_{S\subseteq N}|u(S)-v(S)|$.
+\begin{prop}[Distance and bounds]
+For normalized games,
+\[
+ e=\min_{\substack{u\in\mathcal G\\u(N)=v(N)}}\|u-v\|_\infty,\qquad
+ D=\min_{u\in\mathcal G}\|u-v\|_\infty.
+\]
+For $n\ge2$ one has $c\le e\le(n-1)c$. If $c>0$ then
+\begin{equation}
+ \max\left\{\frac{nc}{n+1},\frac{ne}{2n-1}\right\}
+ \le D \le \frac{nce}{e+nc}.
+ \label{bounds}
+\end{equation}
+\end{prop}
+\begin{proof}
+If a balanced game is at distance at most $r$, each proper demand is at least $v(S)-r$ and its total budget is at most $v(N)+r$. Apply the balanced inequalities. They imply $\rep_v(r/n,r)$, or $\rep_v(0,r)$ with fixed grand worth. Conversely set all proper demands to $v(S)-r$, preserve empty worth, and take exactly the permitted budget. A feasible allocation is a core point of this game.
+
+For any feasible pair, the mass bounds in Section 7 imply
+\begin{equation}
+ c\le s+t,\qquad e\le t+(n-1)s.
+ \label{necessary}
+\end{equation}
+Indeed $ns+Mt\le n(s+t)$ and $ns+Mt\le M((n-1)s+t)$. Use the two single-instrument optima for the endpoint comparison and $(D/n,D)$ for the lower bound. Conversely, the half-spaces in \eqref{test} contain the segment joining $(c,0)$ and $(0,e)$. Its intersection with $t=ns$ gives the upper bound.
+\end{proof}
+The endpoint comparison agrees with the cost-of-stability bounds of Meir, Rosenschein and Malizia \cite{meir} after converting total to per capita units. The distances concern changes to the characteristic function. Assigning a finite distance from a payoff vector to an empty core would be a different problem. Weighted Euclidean projection onto balanced games is studied in \cite{closest}.
+
+\record{\id{fixed\_distance}, \id{full\_distance}, \id{necessary\_pair}, \id{distance\_bounds}.}
+
+\clearpage
+\parttitle{What anonymity identifies}
+Assume $n\ge2$ and fix $0\le c\le e\le(n-1)c$. In an anonymous game all coalitions of size $k$ have worth $v_k$. Put $z_k=v_k-kv_n/n$ for $1\le k<n$. An efficient allocation for the enlarged budget exists under the charge if and only if
+\begin{equation}
+ z_k\le t+ks \quad(1\le k<n).
+ \label{anon}
+\end{equation}
+Equal pay proves sufficiency. For necessity, some $k$ people receive at most $k$ times the mean in total. To find them, repeatedly remove a largest payoff, which cannot increase the mean. In particular
+\[
+ c=\max\{0,\max_k z_k/k\},\qquad e=\max\{0,\max_k z_k\}.
+\]
+\begin{thm}[Possible and guaranteed policies]
+Given $s,t\ge0$, some normalized anonymous game with endpoints $(c,e)$ admits the policy if and only if \eqref{necessary} holds. Every such game admits the policy if and only if
+\begin{equation}
+ \min\{kc,e\}\le t+ks \quad(1\le k<n).
+ \label{guarantee}
+\end{equation}
+\end{thm}
+\begin{proof}
+Necessity for possibility holds without anonymity. To prove sufficiency, take $v_n=v_0=0$ and specify
+\[
+ v_k=\min\{kc,e,t+ks\},\qquad 1\le k<n .
+\]
+By \eqref{necessary}, $v_1=c$ and $v_{n-1}=e$. The first two caps bound both prices from above, so those equalities certify the prices exactly. The third cap gives feasibility by \eqref{anon}.
+
+For the guarantee, every compatible game has $z_k\le\min\{kc,e\}$. The profile $v_k=\min\{kc,e\}$ with zero grand worth simultaneously attains all these bounds. This is the same construction evaluated at $(s,t)=(c,0)$. Applying \eqref{anon} to this game proves necessity.
+\end{proof}
+The witnesses allow arbitrary signed marginal returns. Monotonicity of total worth, superadditivity and a zero singleton value would restrict the comparison class. The full construction is valid even for $n=2$, when both endpoint conditions refer to the same coalition size.
+
+\record{\id{cheap\_subset}, \id{anonymous\_iff}, \id{cap\_endpoints}, \id{possible\_pair}, \id{guaranteed\_pair}.}
+
+\clearpage
+\parttitle{The full interval of attainable distances}
+\begin{thm}[Distance identification]
+With the endpoint assumptions of Section 9, the set of full distances across normalized anonymous games is exactly
+\[
+ \left[
+ \max\left\{\frac{nc}{n+1},\frac{ne}{2n-1}\right\},
+ \quad\max_{1\le k<n}\frac{n\min\{kc,e\}}{n+k}
+ \right].
+\]
+\end{thm}
+\begin{proof}
+The left endpoint follows from \eqref{necessary}. At the right endpoint $d$, policy $(d/n,d)$ satisfies \eqref{guarantee}. For any intermediate $d$, use the three caps from Section 9 with this policy. They preserve the endpoint costs and give distance at most $d$. At a maximizing size $k$ in the right endpoint formula, $\min\{kc,e\}\ge d+kd/n$. The third cap is tight there. Any smaller distance violates \eqref{anon} at this size. This also proves the result at both endpoints.
+\end{proof}
+When $c>0$, the upper expression increases up to the continuous crossing $k=e/c$ and decreases afterwards. Thus the upper bound of \eqref{bounds} is attained in this class when $e/c$ is an integer. For a fractional crossing, only neighboring integer sizes need to be checked.
+
+\begin{center}
+\input{policy.tex}
+\end{center}
+\noindent{\small\textbf{Figure 2.} Six players with $c=1$ and $e=5/2$. Policy success depends on the game inside the shaded region. The lower boundary marks possibility and the upper boundary guarantees success. The two dots on $t=6s$ give $D=15/11$ and $5/3$.}
+
+\lead{The opening example.}
+At $(1/2,3/4)$ the construction gives $(1,7/4,9/4,5/2,5/2)$. The two-cap profile instead has $v_2=2>7/4$, so a pair blocks equal pay and no allocation succeeds.
+
+\record{\id{attainable\_distance}, \id{cap\_iff}.}
+
+\clearpage
+\parttitle{The cost of protecting singletons}
+Let $n\ge2$. Among efficient transfers the prenucleolus lexicographically minimizes the proper excesses sorted from largest to smallest. The nucleolus \cite{nuc} imposes in addition $x_i\ge f_i=v(\{i\})$. Empty and grand excesses are constant and can be omitted. Equivalently compare multiplicities, preferring fewer occurrences at the largest level where the counts differ. Write $L(x)=\max\{0,\max_{S\in\PP}(v(S)-x(S))\}$.
+
+\begin{thm}[First excess]
+A prenucleolus has $L=e$. For any nucleolus $z$,
+\[
+ e\le L(z)\le(n-1)e .
+\]
+For every $n\ge3$ the upper factor is attained.
+\end{thm}
+\begin{proof}
+A lexicographic minimizer cannot have a larger worst excess than a feasible comparison point, since at its largest excess it would lose the multiplicity comparison. This proves the first assertion. Efficiency gives the lower bound for $z$.
+
+Take an efficient $x$ with $L(x)=e$. The existence of $z$ gives $g=v(N)-\sum_i f_i\ge0$. Put $u_i=x_i+e-f_i\ge0$, and define
+\[
+ y_i=f_i+\alpha u_i,\qquad
+ \alpha=g/(g+ne),
+\]
+taking $\alpha=0$ when the denominator vanishes. Then $y$ is efficient and individually rational, and $y_i\le x_i+e$. By efficiency, a group of size $k$ can lose at most $(n-k)e$ to its complement. For $k\ge2$ its new excess is at most $(n-k+1)e$. Singletons have nonpositive excess. Compare $z$ with $y$.
+
+For sharpness fix a pair $T$ and $j\in T$. Let $x_j=n-1$ and all other coordinates be $-1$. Give $T$ worth $n-1$, each singleton worth zero and every other coalition worth $\min\{0,x(S)\}$. Both empty and grand worth are zero. The only imputation is zero, hence it is the nucleolus and has worst excess $n-1$. The displayed $x$ achieves tolerance one. The upper bound forces $e\ge1$, proving equality.
+\end{proof}
+The general statements concern any lexicographic optimizer. Only the witness needs an explicit existence proof. We do not derive a general algorithm for later excess levels.
+
+\record{\id{first\_stage}, \id{pre\_bound}, \id{floor\_adjust}, \id{nucleolus\_bound}, \id{sharp\_floor}.}
+
+\clearpage
+\parttitle{Assumptions and interpretation}
+The tables summarize the formal interfaces. The accompanying ledger records each binder, including typeclass instances. Parameter names in the source distinguish the scalar population \id{pop} from the collection of orderings \id{count}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.24\linewidth}p{.34\linewidth}p{.34\linewidth}@{}}
+\toprule
+Result & Required premises & Consequence or limit\\
+\midrule
+Value rule & Finite labelled population, all normalized games, efficiency and symmetry & Either add nullity and additivity, or require strong monotonicity.\\[4pt]
+Vertices & Normalization and supermodularity & Multiplicity-weighted mean, relative interior and an exact cut test.\\[4pt]
+Balancedness & Nonempty population, real transfers, nonempty sets of claimants & Arbitrary budget. No sign restriction on payoffs.\\[4pt]
+Prices & Nonempty population, nonnegative policy rates & Exact minima. A fixed grand worth changes the distance.\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}p{.24\linewidth}p{.34\linewidth}p{.34\linewidth}@{}}
+\toprule
+Quantitative result & Additional premise & Boundary case\\
+\midrule
+Mixed policies & Anonymous games with given costs, $n\ge2$ & Both thresholds are attained.\\[4pt]
+Distance interval & Same class, normalized worths & At $c=0$ only zero distance is possible.\\[4pt]
+Nucleolus bound & Protected lexicographic minimizer, $n\ge2$ & Sharp witness for every $n\ge3$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Feature attribution.}
+For a fixed prediction and a fixed masking rule let $v(S)$ be the prediction with features $S$ available minus the empty prediction. The allocation sums to the prediction difference. The vertex interpretation requires a separate check of supermodularity for that instance.
+
+\lead{Cost sharing.}
+For a cost function $K$ with $K(\varnothing)=0$, put $v=-K$ and change signs on payments. The core inequality becomes a bound on each group's bill. A uniform departure charge then relaxes each cost cap by a fixed amount.
+
+\lead{Federated compute.}
+Worth can represent net revenue a group can earn on its own. If sites differ in memory or bandwidth, the anonymous envelope need not apply. One can still test every balanced collection by \eqref{test}. A protected singleton represents a guaranteed stand-alone payment and can change the first excess by the factor in Section 11.
+
+\clearpage
+\parttitle{Verification and sources}
+The Lean development uses eight modules. Its audit checks 89 theorem declarations and records the types of all 142 declarations. The three dependencies in the union of the theorem receipts are propositional extensionality, classical choice and quotient soundness. The cardinality restriction in the anonymous results is separate from the normalization condition. The fixed-budget and variable-budget distances use the same norm.
+
+\lead{Independent calculations.}
+An exact rational enumerator tests all $3^7=2{,}187$ normalized three-player games with nonempty coalition worths in $\{-1,0,1\}$. It enumerates the five distinct basic balanced systems, solves independent primal active-constraint systems, and matches $6{,}561$ price checks across three directions. It finds 639 nonempty cores and 168 convex games. For convex instances it compares all core vertices with the order vectors and tests strict slack on each cut.
+
+A second sweep checks 6,468 capped profiles with two through fifteen players, including both interval endpoints. The sharpness example is evaluated on every coalition for three through twelve players. These calculations also generate the two figures. The Lean proofs establish the general statements independently of this finite enumeration.
+
+\lead{Related formalization.}
+The CSLib Frontier cooperative core library \cite{cslib} also provides a Lean proof of balancedness. Our proof carries a certificate through finite elimination. The paired policy tests, distance interval and protected-payoff construction are the quantitative focus here.
+
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bond} O. N. Bondareva (1963). Some applications of linear programming methods to the theory of cooperative games. \emph{Problemy Kibernetiki} 10, 119--139.
+\bibitem{cslib} CSLib Frontier. \href{https://www.cslib.io/cslib-frontier/CslibFrontier/GameTheory/Cooperative/Core.html}{\emph{Cooperative game theory, Core}}. Lean documentation, Theorem 15.6.
+\bibitem{closest} P. Garc\'ia-Segador, M. Grabisch, D. Laplace Mermoud and P. Miranda (2026). \href{https://arxiv.org/abs/2601.15318}{On the closest balanced game}. Preprint.
+\bibitem{meir} R. Meir, J. S. Rosenschein and E. Malizia (2011). \href{https://ijcai.org/proceedings/2011/0060.pdf}{Subsidies, stability, and restricted cooperation in coalitional games}. \emph{IJCAI}, Theorem 9.
+\bibitem{nuc} D. Schmeidler (1969). \href{https://doi.org/10.1137/0117107}{The nucleolus of a characteristic function game}. \emph{SIAM Journal on Applied Mathematics} 17, 1163--1170.
+\bibitem{shapley} L. S. Shapley (1953). A value for $n$-person games. In \emph{Contributions to the Theory of Games II}, 307--317. Princeton University Press.
+\bibitem{balanced} L. S. Shapley (1967). \href{https://doi.org/10.1002/nav.3800140404}{On balanced sets and cores}. \emph{Naval Research Logistics Quarterly} 14, 453--460.
+\bibitem{convex} L. S. Shapley (1971). Cores of convex games. \emph{International Journal of Game Theory} 1, 11--26.
+\bibitem{young} H. P. Young (1985). Monotonic solutions of cooperative games. \emph{International Journal of Game Theory} 14, 65--72.
+\end{thebibliography}
+\endgroup
+\end{document}
